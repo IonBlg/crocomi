@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<!-- Crocomi, joc de mimă. © 2026 Ion (IonBlg). Toate drepturile rezervate. All rights reserved. -->
+<html lang="ro"><head><meta charset="utf-8">
+<title>Crocomi joc de mimă</title>
+<meta name="description" content="Crocomi, un joc de petrecere în română, engleză și rusă, pe echipe, de tip mimă, Crocodil sau charades. Un jucător ține telefonul pe orizontală deasupra capului, iar echipa îi arată cuvântul prin semne. Înclini în jos când ai ghicit și în sus ca să sari peste. Are pagină de reguli, 2 până la 6 echipe, ture pentru fiecare jucător, cronometru, mod fără timp, categorii, cuvinte proprii și scor, cu un crocodil verde, o broscuță portocalie, cer galben și un ecran de joc verde, curat, cu un singur cuvânt mare.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc21f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crocomi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(grandstander-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(grandstander-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(grandstander-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(grandstander-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Grandstander;font-weight:900;font-display:swap;src:url(grandstander-latin-ext-900.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+@font-face{font-family:Grandstander;font-weight:900;font-display:swap;src:url(grandstander-latin-900.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Shantell Sans';font-weight:600;font-display:swap;src:url(shantell-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Shantell Sans';font-weight:800;font-display:swap;src:url(shantell-cyrillic-800.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+/* Lumea jocului: balta (verde), gura crocodilului (zmeuriu), dinții (alb), soarele (galben) */
+:root{color-scheme:light;--joc:#17874f;--balta:#1d9b5e;--adanc:#0f6b43;--ink:#0b3325;--gura:#c91f4a;--gat:#8e0f33;--dinte:#fffdf3;--soare:#ffd338;--piele:#5cc850}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0a4a47;color:var(--ink);font:600 17px/1.45 Grandstander,"Shantell Sans","Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.05}h2{font-size:26px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;min-height:48px;border-radius:16px;padding:8px 18px;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--soare);outline-offset:3px}
+[hidden]{display:none!important}
+.big{background:var(--soare);color:var(--ink);font-weight:900;font-size:23px;min-height:64px;width:100%;border-radius:22px;box-shadow:inset 0 4px 0 #ffeb9c,0 6px 0 #c98f00}
+button{transition:transform .16s ease-out,filter .16s,background-color .16s,color .16s,border-color .16s}
+button:active:not(:disabled){filter:brightness(.93)}
+@media(hover:hover){
+button:hover:not(:disabled){filter:brightness(1.06)}
+.big:hover:not(:disabled){background:#ffe06a;transform:scale(1.03)}
+.soft:hover{background:#c9ecb3}
+.cats button:hover,.seg button:hover,.team button:hover:not(:disabled){transform:scale(1.03)}
+.cats [aria-pressed=false]:hover,.seg [aria-pressed=false]:hover,.team button:hover:not(:disabled){background:#cdeabb}
+#intro nav .soft:hover{background:#7fd6c2;color:var(--ink)}
+.top button:hover{background:var(--gura)}
+.link:hover{color:var(--soare)}
+}
+.big:disabled{background:#d8dcc9;box-shadow:0 6px 0 #a9ae98;cursor:default}
+.soft{background:#dff3d2;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#intro{height:100vh;height:100dvh;min-height:330px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;color:var(--ink);text-align:center;overflow:hidden;background:linear-gradient(#ffc21f,#ffd955 60%);position:relative}
+.leaf{position:absolute;top:0;left:0;width:clamp(76px,22vw,200px)}.leaf.b{left:auto;right:0;transform:scaleX(-1)}
+#intro header{padding:clamp(20px,5vh,46px) 16px 8px;position:relative;z-index:2}
+#intro h1{font-size:0}
+#logo{overflow:visible;display:block;margin:auto;width:min(84vw,460px,58vh)}
+#intro header p{font-size:clamp(19px,5.4vw,24px);font-weight:900;line-height:1.2;margin-top:8px}
+#croc{overflow:visible;display:block;align-self:end;width:100%;height:100%;max-height:430px;min-height:0;position:relative;z-index:1;pointer-events:none}
+.pupil{animation:look 8s infinite}.pupil.on{animation:none;transition:transform .12s ease-out}@keyframes look{0%,14%,100%{transform:none}18%,30%{transform:translate(-20px,6px)}34%,44%{transform:translate(17px,-12px)}48%,58%{transform:none}62%,74%{transform:translate(4px,22px)}78%,92%{transform:translate(21px,5px)}}
+.wave{animation:wave .7s ease-in-out infinite alternate;transform-origin:32px 316px}.w2{transform-origin:68px 316px;animation-delay:-.35s}@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+#lids{animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{opacity:0}95%,98%{opacity:1}}
+#intro nav{width:100%;padding:22px 16px max(26px,env(safe-area-inset-bottom));position:relative}
+#intro nav::before,.sea::before{content:"";position:absolute;inset:-2px 0 0;background:linear-gradient(#0f6b5c 30px,#0a4a47)}
+#intro nav .soft{background:none;color:#fff;border:3px solid #7fd6c2;font-weight:800;min-height:54px;border-radius:20px}
+#intro nav .big{min-height:70px;font-size:28px;box-shadow:inset 0 4px 0 #ffeb9c,0 7px 0 #c98f00}
+#intro nav>div{position:relative;z-index:2;max-width:440px;margin:auto;display:grid;gap:18px}
+.langs{display:flex;justify-content:center;gap:6px;margin-top:-6px}.langs button{background:none;color:#cdeee6;min-height:44px;padding:6px 14px;font-size:16px;font-weight:800;border-radius:14px}
+.langs [aria-pressed=true]{background:#ffffff24;color:#fff}
+:lang(ru) .top h1{font-size:30px}:lang(ru) .seg button{font-size:14px;padding-inline:3px}
+.two{display:flex;gap:12px}.two button{flex:1;padding-inline:8px;white-space:nowrap}
+@media(max-height:520px){#intro header{padding-top:12px}#intro nav{padding-block:18px 16px}#intro nav>div{grid-template-columns:1fr 1.2fr auto;gap:12px;max-width:860px}.langs{margin:0}.langs button{padding:6px 9px;font-size:14px}#intro nav .big,#intro nav .soft{min-height:54px;font-size:18px}}
+#home,#rules{min-height:100%;background:linear-gradient(#0f6b5c 260px,#0a4a47)}
+.top{position:relative;height:170px;overflow:hidden;background:linear-gradient(#ffc21f,#ffd955)}
+.view{position:absolute;bottom:-1px;left:50%;margin-left:-195px;width:390px;height:170px;overflow:visible}
+.top div{position:relative;max-width:592px;margin:auto;padding:14px 16px 0;display:grid;justify-items:start;gap:8px}
+.top h1{font-size:40px}
+.top button{background:var(--ink);color:#fff;font-weight:800;min-height:44px;border-radius:14px;padding:6px 18px}
+.set{padding:14px 16px 150px}
+.set>*{max-width:560px;margin-inline:auto}
+.set section{margin-bottom:22px;background:var(--dinte);border-radius:26px;padding:18px;box-shadow:0 7px 0 #07403a}
+.set h2{margin-bottom:12px}
+.team{background:#e9f5de;border-radius:22px;padding:10px;margin-bottom:10px;border-left:14px solid}
+.team div{display:flex;gap:8px;align-items:center}
+.team div+div{margin-top:8px;padding-left:6px}
+.team input{flex:1;height:50px;border:3px solid #cfe6c0;border-radius:14px;padding:0 12px;background:#fff;font-weight:800;font-size:18px}
+.team span{flex:1}.team b{width:30px;text-align:center;font-size:22px;font-weight:900}
+.team button{width:48px;padding:0;font-size:24px;font-weight:900;background:#fff}
+.team button:disabled{opacity:.35;cursor:default}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cats button{text-align:left;min-height:72px;background:#e9f5de;border:3px solid transparent;line-height:1.15;font-weight:800;padding:10px 14px}
+.cats small{display:block;font-weight:600;font-size:14px;margin-top:4px}
+.cats [aria-pressed=true]{background:var(--balta);color:#fff;border-color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 74px;background:#e9f5de;font-weight:800;padding:8px 6px}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:15px;margin-top:10px}
+textarea{width:100%;min-height:96px;margin-top:10px;border:3px solid #cfe6c0;border-radius:16px;padding:12px;background:#fff}
+.set .tilt{background:#ffe0e7;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.tilt button{background:var(--gura);color:#fff;margin-top:10px;font-weight:800}
+#mini{width:92px;height:54px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;border:4px solid var(--ink);transition:background .15s}
+#mini.ok{background:#17a45b}#mini.no{background:#e8791a}
+.go{position:sticky;bottom:0;background:linear-gradient(#0a4a4700,#0a4a47 34%);padding:30px 16px max(18px,env(safe-area-inset-bottom));margin-top:-130px;z-index:2}
+.go div{max-width:560px;margin:auto;display:grid;gap:10px}
+</style>
+<main id="intro">
+ <svg class="leaf " viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0h150C150 60 96 78 60 92 40 130 24 150 0 156z" fill="#0f6b43"/><path d="M0 0h112C108 40 66 52 44 66 30 92 18 104 0 110z" fill="#1d9b5e"/><path d="M0 0c40 10 78 14 122 14M0 0c12 40 14 78 12 122M0 0c30 24 48 38 70 74" fill="none" stroke="#7cbf4a" stroke-width="4" stroke-linecap="round"/></svg><svg class="leaf b" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0h150C150 60 96 78 60 92 40 130 24 150 0 156z" fill="#0f6b43"/><path d="M0 0h112C108 40 66 52 44 66 30 92 18 104 0 110z" fill="#1d9b5e"/><path d="M0 0c40 10 78 14 122 14M0 0c12 40 14 78 12 122M0 0c30 24 48 38 70 74" fill="none" stroke="#7cbf4a" stroke-width="4" stroke-linecap="round"/></svg>
+ <header><h1 aria-label="Crocomi"><svg id="logo" viewBox="-16 -154 1515 344" aria-hidden="true">
+  <defs><path id="lg" d="M228.5 98Q220 110.4 206.6 122.6Q193.2 134.8 175.5 143.8Q157.9 152.8 136.6 155.4Q107.3 159.1 83.8 152.3Q60.3 145.5 43 129.7Q25.8 113.9 15.1 90.2Q4.4 66.5 0.7 36.5Q-4 -2.2 6 -33.7Q16 -65.3 40 -85.5Q63.9 -105.6 101 -110.2Q131.2 -113.9 158.4 -104.7Q185.6 -95.6 204.3 -71.3Q198.5 -63.1 188.7 -52.7Q178.9 -42.4 168.6 -32.9Q158.4 -23.3 150.9 -17.2Q150.3 -18.7 147.2 -23.1Q144 -27.4 138.9 -32.2Q133.8 -37 127 -40.1Q120.3 -43.2 112.6 -42.3Q103 -41.1 97.1 -35.5Q91.1 -29.8 88.1 -21Q85 -12.3 84.4 -2Q83.7 8.4 85 18.9Q86.5 30.8 89.2 41.6Q91.9 52.3 96.5 60.4Q101 68.5 108.1 72.6Q115.3 76.7 125.4 75.4Q132.4 74.6 139.4 71.3Q146.5 68 153.3 62.2Q160.2 56.4 166.2 48.4Q176.1 53.7 188.2 62.1Q200.2 70.5 211.1 79.9Q222 89.4 228.5 98Z M306.3 -30.7Q310.5 -38.8 319.3 -46.3Q328 -53.8 340.4 -58.3Q352.9 -62.7 367.6 -61.7Q376.6 -61.1 385.3 -58.5Q393.9 -55.8 397.3 -52.8L376.4 25.1Q372.3 23.2 365.9 20.7Q359.5 18.1 351.9 17.6Q344.3 17.1 337.5 18.9Q330.6 20.7 324.6 24.7Q318.6 28.7 313 34.7Q313.9 45 315 61.5Q316.2 78.1 317.1 95.8Q318.1 113.5 318.6 127.8Q319.1 142.2 318.7 148.6Q300.7 149.8 278.3 149Q255.9 148.2 234.6 146.7Q235.7 131.2 236.3 109.3Q236.9 87.4 237 62.9Q237.1 38.4 236.7 15Q236.2 -8.5 235.1 -27.6Q234.1 -46.6 232.4 -57.3Q245 -59.8 259.7 -61.7Q274.4 -63.6 285.9 -64.6Q297.4 -65.6 300.4 -65.6Q302.4 -60.4 304.6 -49.4Q306.9 -38.3 306.3 -30.7Z M507 160.4Q453.6 160.4 425.5 132.9Q397.4 105.4 397.4 52.6Q397.4 16.2 411.8 -7.5Q426.2 -31.2 451.6 -42.9Q477 -54.6 510.2 -54.6Q543 -54.6 565.1 -39.7Q587.2 -24.8 598.4 1.3Q609.6 27.4 609.6 61.4Q609.6 91.4 597.8 113.6Q586 135.8 563.1 148.1Q540.2 160.4 507 160.4ZM504.4 88.6Q511.8 88.6 518.3 86.1Q524.8 83.6 529.7 78.6Q534.6 73.6 537.4 65.9Q540.2 58.2 540.2 48Q540.2 34.4 536 24.1Q531.8 13.8 524.2 8.1Q516.6 2.4 506.2 2.4Q493.6 2.4 486.1 9.2Q478.6 16 475.4 26Q472.2 36 472.2 45.6Q472.2 63.8 480.4 76.2Q488.6 88.6 504.4 88.6Z M806.7 115.3Q799 125.7 785.3 134.9Q771.7 144.2 752.5 149.3Q733.2 154.4 708.9 152.3Q678 149.6 656.5 132.6Q635.1 115.5 624.7 89.2Q614.4 62.9 617 32.9Q619.7 2 635.1 -21.8Q650.5 -45.5 675.3 -58.2Q700.1 -70.9 731.2 -68.2Q750 -66.5 765.3 -59.7Q780.7 -52.8 792.3 -41Q803.9 -29.1 811.5 -12.8L755.2 11.2Q754.7 10 753.3 7.4Q751.9 4.9 749.1 1.9Q746.2 -1 741.6 -3.2Q737 -5.4 730 -6Q718.3 -7.1 710 -3.4Q701.7 0.3 697 8.3Q692.3 16.4 691.3 28.3Q690.6 36.3 692.1 46Q693.7 55.8 699.7 63.3Q705.6 70.7 718 71.8Q725.6 72.5 732.6 70.4Q739.6 68.3 745.2 64.9Q750.8 61.6 754.5 58.4Q758.2 55.2 759.3 53.7Z M929.4 159.4Q876 159.4 847.9 131.9Q819.8 104.4 819.8 51.6Q819.8 15.2 834.2 -8.5Q848.6 -32.2 874 -43.9Q899.4 -55.6 932.6 -55.6Q965.4 -55.6 987.5 -40.7Q1009.6 -25.8 1020.8 0.3Q1032 26.4 1032 60.4Q1032 90.4 1020.2 112.6Q1008.4 134.8 985.5 147.1Q962.6 159.4 929.4 159.4ZM926.8 87.6Q934.2 87.6 940.7 85.1Q947.2 82.6 952.1 77.6Q957 72.6 959.8 64.9Q962.6 57.2 962.6 47Q962.6 33.4 958.4 23.1Q954.2 12.8 946.6 7.1Q939 1.4 928.6 1.4Q916 1.4 908.5 8.2Q901 15 897.8 25Q894.6 35 894.6 44.6Q894.6 62.8 902.8 75.2Q911 87.6 926.8 87.6Z M1048.9 160Q1047.5 148.2 1045.7 127.8Q1043.9 107.4 1042.1 83.1Q1040.4 58.9 1038.8 35Q1037.3 11.2 1036.1 -8.2Q1034.8 -27.5 1034.3 -37.5Q1040.2 -39.4 1050.1 -41.5Q1060 -43.5 1071.4 -45.4Q1082.7 -47.3 1092.7 -48.6Q1102.8 -49.9 1109 -50.2Q1109.3 -46.9 1109.6 -42.8Q1110 -38.7 1110.2 -34.7Q1110.4 -30.7 1110.6 -27.4Q1110.7 -24.1 1110.8 -21.9Q1111.7 -25.4 1115.6 -30.8Q1119.5 -36.2 1126.5 -41.7Q1133.6 -47.1 1143.5 -51.1Q1153.4 -55 1166.2 -55.6Q1178.7 -56.3 1188 -52.4Q1197.2 -48.5 1203.7 -41.7Q1210.3 -34.9 1214.5 -26.9Q1216.3 -23.6 1217.7 -20Q1219.1 -16.4 1220.1 -13Q1224.7 -24.7 1234.9 -35.8Q1245.1 -47 1259.6 -54.6Q1274.2 -62.3 1291.5 -63.2Q1317.1 -64.6 1333.9 -57Q1350.7 -49.5 1360.7 -33Q1370.7 -16.5 1375.6 8.9Q1380.6 34.3 1382.3 68.4Q1382.9 79.4 1383.2 91.3Q1383.6 103.2 1383.7 116Q1383.9 128.8 1384 142.6Q1375.1 143.5 1365.4 144.3Q1355.7 145.1 1346.3 145.6Q1336.3 146.1 1326.4 146.2Q1316.5 146.4 1306.5 146.1Q1308.9 116.1 1310.4 91Q1311.9 65.9 1310.9 47.5Q1309.8 26.3 1304.6 15.2Q1299.5 4.1 1288.1 4.7Q1277.5 5.2 1270.9 12.3Q1264.4 19.3 1261.1 31.8Q1257.7 44.3 1256.5 61.4Q1255.3 78.5 1255.4 98.9Q1255.4 110.5 1255.5 123.2Q1255.7 135.9 1256.4 149.5Q1251.8 150 1243 150.7Q1234.1 151.5 1224.1 152Q1212.3 152.6 1201.6 152.9Q1190.9 153.1 1186.3 152.8Q1185.2 139.2 1184.5 127.5Q1183.8 115.9 1183.1 103.1Q1181.9 80.5 1180.2 63Q1178.5 45.4 1175.2 33.4Q1172 21.4 1166.4 15.2Q1160.7 9.1 1151.7 9.6Q1146.2 9.9 1140.8 12Q1135.4 14.1 1130.6 17.5Q1125.9 21 1122.6 25.7Q1119.2 30.5 1117.3 36.2Q1120.2 67.9 1122.9 94.6Q1125.6 121.3 1127.3 138.1Q1129.1 154.8 1129.4 157.2Q1127.1 157.5 1118.6 158.1Q1110.1 158.8 1103.7 159.1Q1087.7 160 1071.8 160.2Q1055.9 160.4 1048.9 160Z M1452.7 155Q1449.1 154.8 1437.1 154.4Q1425.2 153.9 1411.9 152.5Q1402.7 151.6 1393.1 150.1Q1383.6 148.6 1374.1 146.4Q1375.5 141.3 1378.5 125.7Q1381.6 110.1 1385.3 88.9Q1389 67.7 1392.8 45Q1396.6 22.2 1399.5 2.2Q1402.4 -17.8 1403.7 -30.1Q1409 -30 1418.6 -29.3Q1428.3 -28.7 1439.5 -28Q1450.7 -27.2 1460.9 -26.4Q1471 -25.6 1477 -25Q1477.7 -18.1 1476.9 -2.6Q1476 12.9 1474.1 31.8Q1472.2 49.7 1469.6 68.8Q1466.9 87.9 1464 105.4Q1461.1 122.9 1458.1 136.1Q1455.1 149.2 1452.7 155ZM1444.9 -50.7Q1424 -52.9 1410.5 -66.4Q1396.9 -79.9 1399 -100.2Q1400.5 -113.7 1408.4 -122.7Q1416.4 -131.7 1428 -135.8Q1439.6 -140 1451.7 -138.7Q1471.2 -136.6 1483.2 -122.9Q1495.1 -109.2 1493 -89.5Q1491.1 -71 1477.2 -59.9Q1463.2 -48.8 1444.9 -50.7Z"/><clipPath id="lgc"><use href="#lg"/></clipPath></defs>
+  <g fill="#0b3325" stroke="#0b3325" stroke-width="17" stroke-linejoin="round"><use href="#lg" y="15"/><use href="#lg" y="10"/><use href="#lg" y="5"/><use href="#lg"/></g>
+  <use href="#lg" fill="#a3123a"/><g clip-path="url(#lgc)"><use href="#lg" y="-6" fill="#e02a58"/></g><g class="eye"><ellipse cx="503.5" cy="52.9" rx="70.0" ry="73.1" fill="#fffdf3" stroke="#0b3325" stroke-width="5"/><g class="pupil"><circle cx="503.5" cy="57.9" r="40.3" fill="#0b3325"/><circle cx="508.5" cy="51.9" r="13.8" fill="#fff"/></g></g><g class="eye"><ellipse cx="925.9" cy="51.9" rx="70.0" ry="73.1" fill="#fffdf3" stroke="#0b3325" stroke-width="5"/><g class="pupil"><circle cx="925.9" cy="56.9" r="40.3" fill="#0b3325"/><circle cx="930.9" cy="50.9" r="13.8" fill="#fff"/></g></g>
+ </svg></h1><p data-t="tag">Crocodilul nu aude. Arată-i!</p></header>
+  <svg id="croc" viewBox="0 0 440 350" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Un crocodil ține un telefon deasupra capului, iar o broscuță îi face semne">
+   
+   <circle cx="220" cy="126" r="214" fill="#ffe88f"/>
+   <path d="M-900 262C-500 200-260 270-90 232S60 214 130 250s120 30 190-8 120-24 210 4 300-50 810 10v50H-900z" fill="#7cbf4a"/>
+   <path d="M-900 300C-420 236-180 312-60 262c40-20 84-14 104 14 30-16 70 0 76 34h200c4-40 44-54 78-34 24-34 74-34 104-6 160 40 400-20 838 20v64H-900z" fill="#1d9b5e"/>
+   <g fill="#0f6b43"><path d="M396 350c-6-80 2-126 20-164 8 56 2 110-4 164z"/><path d="M420 350c0-58 12-92 34-120 2 46-10 84-20 120z"/><path d="M372 350c0-40-6-70-20-92 24 16 34 52 34 92z"/></g>
+   <g fill="none" stroke-linecap="round"><g stroke="#2f8f42" stroke-width="38"><path d="M86 324C52 260 62 160 104 108"/><path d="M354 324C388 260 378 160 336 108"/></g>
+   <g stroke="#6bd057" stroke-width="27"><path d="M82 322C48 260 58 160 100 106"/><path d="M350 322C384 260 374 160 332 106"/></g></g>
+   <path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <g><ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="196" rx="31" ry="32" fill="#fffdf3"/><ellipse cx="270" cy="196" rx="31" ry="32" fill="#fffdf3"/>
+   <path d="M142 210q28 26 56 0-6 18-28 18t-28-18zM242 210q28 26 56 0-6 18-28 18t-28-18z" fill="#d9e6c8"/>
+   <circle cx="174" cy="182" r="16" fill="#0b3325"/><circle cx="266" cy="182" r="16" fill="#0b3325"/><circle cx="180" cy="176" r="5.500" fill="#fff"/><circle cx="272" cy="176" r="5.500" fill="#fff"/><circle cx="169" cy="189" r="2.500" fill="#fff"/><circle cx="261" cy="189" r="2.500" fill="#fff"/>
+   <g id="lids" opacity="0"><ellipse cx="170" cy="197" rx="33" ry="34" fill="#79d95b"/><ellipse cx="270" cy="197" rx="33" ry="34" fill="#79d95b"/><path d="M144 206q26 14 52 0M244 206q26 14 52 0" fill="none" stroke="#1d6b35" stroke-width="5" stroke-linecap="round"/></g></g>
+   <path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M84 284q4 6 12 9c40 18 208 18 248 0q8-3 12-9" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/>
+   <g fill="#fffdf3"><path d="M110 298l27 6q-4 16-14 19-10-8-13-25z"/><path d="M160 307l27 1q-3 17-13 21-11-6-14-22z"/><path d="M253 308l27-1q-3 16-14 22-10-4-13-21z"/><path d="M303 304l27-6q-3 17-13 25-10-3-14-19z"/></g>
+   <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   <g transform="rotate(-3 220 90)"><rect x="92" y="41" width="256" height="124" rx="24" fill="#061f16"/><rect x="92" y="33" width="256" height="124" rx="24" fill="#14493a"/><path d="M98 52q4-14 18-14h208q14 0 18 14" fill="none" stroke="#3f7d69" stroke-width="3" stroke-linecap="round"/>
+    <rect x="102" y="43" width="236" height="104" rx="14" fill="#17874f"/>
+    <text id="demo" x="220" y="109" text-anchor="middle" font-family="Grandstander,Shantell Sans,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">pinguin</text>
+    <path clip-path="url(#scrn)" d="M270 40h34l-46 110h-34z" fill="#fff" opacity=".13"/></g>
+   <rect x="80" y="70" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="80" y="70" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="77" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="78" y="90" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="78" y="90" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="111" cy="97" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="82" y="110" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="82" y="110" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="117" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="322" y="62" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="322" y="62" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="331" cy="69" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="318" y="82" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="318" y="82" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="327" cy="89" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="324" y="102" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="324" y="102" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="333" cy="109" rx="5.500" ry="4.500" fill="#fffdf3"/>
+   <path d="M-900 331q20-13 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V349H-900z" fill="#23a08a"/>
+   <path d="M-900 341q20-11 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V363H-900z" fill="#0f6b5c"/>
+   <!-- broscuța care face semne -->
+   <g transform="translate(-1 52) scale(.85)"><ellipse cx="50" cy="352" rx="46" ry="12" fill="#0a4f43"/><ellipse cx="50" cy="347" rx="46" ry="12" fill="#a5d94a"/>
+    <g fill="none" stroke="#f0701a" stroke-width="8" stroke-linecap="round"><path class="wave" d="M32 316Q14 306 14 284"/><path class="wave w2" d="M68 316q18-10 18-32"/></g>
+    <path d="M26 344c-6-26 6-42 24-42s30 16 24 42q-24 8-48 0z" fill="#ff8a2b"/><path d="M34 344c-2-16 4-26 16-26s18 10 16 26q-16 5-32 0z" fill="#ffd9a0"/>
+    <ellipse cx="50" cy="296" rx="25" ry="17" fill="#ff8a2b"/><circle cx="36" cy="282" r="10" fill="#ff8a2b"/><circle cx="64" cy="282" r="10" fill="#ff8a2b"/><circle cx="37" cy="281" r="6.500" fill="#fffdf3"/><circle cx="63" cy="281" r="6.500" fill="#fffdf3"/><circle cx="39" cy="280" r="3.500" fill="#0b3325"/><circle cx="65" cy="280" r="3.500" fill="#0b3325"/>
+    <path d="M38 298q12 12 24 0-2 11-12 11t-12-11z" fill="#8e0f33"/></g>
+   
+  </svg>
+ <nav><div><button class="big" id="playB" data-t="play">Joacă</button><div class="two"><button class="soft" id="cont" hidden data-t="cont">Continuă jocul</button><button class="soft" id="rulesB" data-t="rules">Reguli</button></div><div class="langs"><button id="l-ro" lang="ro">Română</button><button id="l-en" lang="en">English</button><button id="l-ru" lang="ru">Русский</button></div></div></nav>
+</main>
+
+<div id="home" hidden>
+ <header class="top"><svg class="view" viewBox="0 0 390 170" aria-hidden="true"><circle cx="300" cy="96" r="84" fill="#ffe27a"/><path d="M-900 112C-500 70-200 130-40 104s120-26 200-8 130 20 230-6 400-30 900 10v80H-900z" fill="#7cbf4a"/><path d="M-900 138C-400 100-160 146-30 124s150-14 220 4 150-8 220-10 400-20 880 14v40H-900z" fill="#1d9b5e"/><use href="#cPeek" x="196" y="4" width="208" height="166"/><path d="M-900 147q20-12 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V168H-900z" fill="#23a08a"/><path d="M-900 156q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V178H-900z" fill="#0f6b5c"/></svg><div><button id="back" data-t="back">Înapoi</button><h1 data-t="setup">Pregătire</h1></div></header>
+ <div class="set">
+  <section><h2 data-t="teams">Echipe</h2><div id="teams"></div><button class="soft" id="addT" data-t="addT">Adaugă o echipă</button></section>
+  <section><h2 data-t="words">Cuvinte</h2><p id="mix"></p><button class="soft" id="catB" aria-expanded="false" aria-controls="catBox" style="margin-top:12px"></button>
+   <div id="catBox" hidden><div class="cats" id="cats" style="margin-top:12px"></div>
+   <div id="mineBox" hidden><textarea id="mine"  placeholder=""></textarea><p class="note" data-t="local">Se păstrează doar pe acest telefon.</p></div></div></section>
+  <section><h2 data-t="timeH">Timp pentru o tură</h2><div class="seg" id="time"></div><p class="note" id="timeNote"></p></section>
+  <section><h2 data-t="roundsH">Câte runde</h2><div class="seg" id="rounds"></div><p class="note" id="roundNote"></p></section>
+  <section class="tilt" id="tiltBox"><div id="mini">Crocomi</div><div><h3 id="tT">Înclinarea telefonului</h3><p class="note" id="tP" style="margin-top:4px" role="status"></p><button id="tB" hidden data-t="tiltOn">Pornește înclinarea</button></div></section>
+  <section><h2 data-t="dareH">Provocări</h2><div class="seg" id="dar"></div><p class="note" data-t="dareN"></p></section>
+  <section><h2 data-t="sound">Sunet</h2><div class="seg" id="snd"></div></section>
+ </div>
+ <div class="go"><div><button class="big" id="start">Începe jocul</button></div></div>
+</div>
+
+<style>
+#rules .in{max-width:592px;margin:auto;padding:14px 16px 40px;display:grid;gap:22px}
+#rules section:not(.can){background:var(--dinte);border-radius:26px;padding:18px;box-shadow:0 7px 0 #07403a}
+#rules h2{margin-bottom:10px}
+#rules .rules{padding:4px 0;border-radius:0}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.can div{border-radius:26px;padding:18px;box-shadow:0 7px 0 #07403a}
+.can ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.can li{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.can svg{width:24px;height:24px}
+.yes{background:#bfeeb0}.nope{background:#ffd6de}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.order span{color:#fff;border-radius:14px;padding:8px 14px;font-weight:800}
+</style>
+<div id="rules" hidden>
+ <header class="top"><svg class="view" viewBox="0 0 390 170" aria-hidden="true"><circle cx="300" cy="96" r="84" fill="#ffe27a"/><path d="M-900 112C-500 70-200 130-40 104s120-26 200-8 130 20 230-6 400-30 900 10v80H-900z" fill="#7cbf4a"/><path d="M-900 138C-400 100-160 146-30 124s150-14 220 4 150-8 220-10 400-20 880 14v40H-900z" fill="#1d9b5e"/><use href="#frog" x="246" y="41" width="108" height="124"/><path d="M-900 147q20-12 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V168H-900z" fill="#23a08a"/><path d="M-900 156q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V178H-900z" fill="#0f6b5c"/></svg><div><button id="rBack" data-t="back">Înapoi</button><h1 data-t="rules">Reguli</h1></div></header>
+ <div class="in">
+  <section><h2 data-t="short">Pe scurt</h2><p data-t="shortP">Unul e crocodilul și ține telefonul deasupra capului. El ghicește. Colegii lui văd cuvântul și îl arată prin gesturi.</p></section>
+  <section class="can">
+   <div class="yes"><h2 data-t="yesH">Ai voie</h2><ul id="yes"></ul></div>
+   <div class="nope"><h2 data-t="noH">Nu ai voie</h2><ul id="nope"></ul></div>
+  </section>
+  <section><h2 data-t="howH">Cum răspunzi</h2><div class="rules" id="howTilt"></div></section>
+  <section><h2 data-t="whoH">Cine joacă și când</h2><p data-t="whoP">Echipele joacă pe rând, cu câte un jucător:</p><div class="order" id="order"></div><p data-t="whoP2">Runda se termină când a ghicit fiecare jucător. Dacă o echipă are mai puțini oameni, unii joacă încă o dată, ca echipele să aibă ture egale.</p></section>
+  <section><h2 data-t="dareH">Provocări</h2><p data-t="dareR"></p></section>
+  <section><h2 data-t="ptsH">Puncte</h2><p data-t="ptsP">Cuvânt ghicit: 1 punct. Pas: 0 puncte. Câștigă echipa cu cele mai multe puncte după ultima rundă.</p></section>
+  <button class="big" id="rOk" data-t="gotIt">Am înțeles</button>
+ </div>
+</div>
+
+<style>
+.scr{min-height:100%;padding:0 16px 30px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;grid-template-rows:minmax(250px,1fr);justify-items:center;gap:16px;text-align:center;color:#fff;background:linear-gradient(#0f6b5c 420px,#0a4a47)}
+.scr>*{width:100%;max-width:520px}
+.scr>.scene{width:100vw;max-width:none;position:relative;overflow:hidden;background:linear-gradient(#ffc21f,#ffd955)}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - 14px);max-height:400px;overflow:visible}
+.scr .link{max-width:max-content}
+#conf i{position:absolute;top:-20px;width:11px;height:17px;border-radius:3px;animation:fall 3.4s linear infinite}
+@keyframes fall{70%{opacity:1}100%{opacity:0;transform:translateY(300px) rotate(560deg)}}
+@media (prefers-reduced-motion:reduce){#conf{display:none}}
+#turn .rules{box-shadow:0 7px 0 #07403a}
+#turn{gap:12px}#tnRound{font-weight:800}
+#tnWho{font-size:22px;font-weight:800}
+#turn h2{font-size:clamp(34px,10vw,48px);overflow-wrap:anywhere;width:auto;max-width:100%;border-radius:20px;padding:10px 26px 6px;box-shadow:0 6px 0 #07403a}
+.rules{background:var(--dinte);color:var(--ink);border-radius:26px;padding:8px 18px;text-align:left}
+.rules div{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:12px 0}
+.rules div+div{border-top:3px dotted #cfe6c0}
+.rules svg{width:72px;height:56px}
+.link{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#review,#score{--x:0}
+.bars,.list{background:var(--dinte);color:var(--ink);border-radius:26px;padding:18px!important;box-shadow:0 7px 0 #07403a}
+.huge{font-size:104px;font-weight:900;line-height:.8;color:var(--soare)}
+.list{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.list button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;font-weight:800;background:#ffe3d0}
+.list button[aria-pressed=true]{background:#bfeeb0}
+.list span{font-size:15px;font-weight:600;flex:none}
+.bars{display:grid;gap:14px;text-align:left}
+.bars p{display:flex;justify-content:space-between;gap:12px;font-weight:900;font-size:22px;overflow-wrap:anywhere}
+.bars u{display:block;height:26px;border-radius:13px;background:#dcebcf;overflow:hidden}.bars i{display:block;height:100%;border-radius:13px;box-shadow:inset 0 6px 0 #ffffff40}
+#score h2{font-size:34px}
+</style>
+<div id="turn" class="scr" hidden>
+ <header class="scene"><svg viewBox="0 0 440 366" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="220" cy="126" r="214" fill="#ffe88f"/><path d="M-900 268C-500 206-260 276-90 238S60 220 130 256s120 30 190-8 120-24 210 4 300-50 970 10v50H-900z" fill="#7cbf4a"/><path d="M-900 306C-420 242-180 318-60 268c40-20 84-14 104 14 60-30 300-30 352-6 160 40 400-20 1104 20v64H-900z" fill="#1d9b5e"/><g fill="#0f6b43"><path d="M396 350c-6-80 2-126 20-164 8 56 2 110-4 164z"/><path d="M420 350c0-58 12-92 34-120 2 46-10 84-20 120z"/></g><use href="#cPhone" width="440" height="350"/><path d="M-900 331q20-13 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V349H-900z" fill="#23a08a"/><path d="M-900 341q20-11 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V376H-900z" fill="#0f6b5c"/><ellipse cx="34" cy="352" rx="42" ry="11" fill="#0a4f43"/><ellipse cx="34" cy="347" rx="42" ry="11" fill="#a5d94a"/><use href="#frog" x="-6" y="276" width="80" height="71"/></svg></header>
+ <p id="tnRound"></p><h2 id="tnName"></h2><p id="tnWho"></p>
+ <div class="rules" id="tnTilt">
+  <div><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M9 9h54l-9 25H18z" fill="#0b3325" stroke="#0b3325" stroke-width="9" stroke-linejoin="round"/><path d="M9 9h54l-9 25H18z" fill="#17a45b" stroke="#17a45b" stroke-width="2" stroke-linejoin="round"/><path d="M27 21l7 7 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 45v10m-7-6 7 7 7-7" fill="none" stroke="#c91f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b data-t="okC"></b> <span data-t="down"></span></p></div>
+  <div><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M18 26h36l9 25H9z" fill="#0b3325" stroke="#0b3325" stroke-width="9" stroke-linejoin="round"/><path d="M18 26h36l9 25H9z" fill="#e8791a" stroke="#e8791a" stroke-width="2" stroke-linejoin="round"/><path d="M27 32l8 7-8 7M39 32l8 7-8 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 15V5m-7 6 7-7 7 7" fill="none" stroke="#c91f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b data-t="noC"></b> <span data-t="up"></span></p></div>
+ </div>
+ <button class="big" id="ready" data-t="ready">Suntem gata</button><div class="row"><button class="link" id="tRules" data-t="rules">Reguli</button><button class="link" id="quit" data-t="menu">Meniu</button></div>
+</div>
+
+<style>
+#play{position:fixed;inset:0;background:var(--joc);overflow:hidden;z-index:5}
+#stage{position:absolute;left:50%;top:50%;background:var(--joc);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+.hud{position:absolute;left:0;right:0;height:48px;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:0 max(20px,env(safe-area-inset-left));color:#fff;font-weight:900;font-size:20px}
+#hTeam{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hPts,#hOk{text-align:right}#bOk{justify-self:end}#bNo,#hNo{grid-column:1}#pause{grid-column:2}#bOk,#hOk{grid-column:3}.foot>*{grid-row:1}#bNo,#bOk{width:100%}
+#clock{font-size:34px;line-height:1}
+#clock.hot{color:var(--soare);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.foot{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-left));color:#fff;font-size:16px}
+.foot button{color:var(--ink);font-weight:900;padding:6px 16px}
+#bNo{background:#ffb36b;flex:1;max-width:240px}#bOk{background:var(--soare);flex:1;max-width:240px}
+#pause{background:var(--adanc);color:#fff}
+#wordBox{position:absolute;inset:58px 5% 70px;display:grid;place-items:center;text-align:center}
+#dare{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);max-width:92%;background:var(--soare);color:var(--ink);border-radius:16px;padding:7px 8px 5px 18px;font-size:22px;line-height:1.2;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#dare b{font-weight:900}#dare span{background:var(--ink);color:#fff;font-weight:900;border-radius:11px;padding:4px 10px 2px}
+#stage.has #wordBox{bottom:124px}
+.list em{display:block;font-style:normal;font-size:14px;font-weight:600}
+#word{font-weight:900;line-height:1.02;overflow-wrap:break-word;hyphens:none}
+#word.in{animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.7)}}
+#flash{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;font-weight:900;font-size:min(18vh,90px);line-height:1;color:#fff}
+#flash.ok{background:#0a4a2e}#flash.no{background:#b85300}
+#over{position:absolute;inset:0;z-index:6;background:var(--joc);color:#fff;overflow:hidden}
+.txt{position:absolute;inset:0 5%;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center}
+.sleep .txt{bottom:46%}
+.ov{position:absolute;left:0;bottom:0;width:100%;height:46%}
+#over h2{font-size:32px;max-width:17em}#over .cd{font-size:150px;line-height:1;font-weight:900;color:var(--soare)}
+#over .big{width:auto;padding-inline:34px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+</style>
+<div id="play" hidden><div id="stage">
+ <div class="hud"><span id="hTeam"></span><span id="clock"></span><span id="hPts"></span></div>
+ <div id="wordBox"><div id="word"></div></div><div id="dare" hidden><b></b> <span>+2</span></div>
+ <div class="foot"><button id="bNo" data-t="no">Pas</button><span id="hNo" data-t="hNo">În sus: pas</span><button id="pause" data-t="pause">Pauză</button><span id="hOk" data-t="hOk">În jos: ghicit</span><button id="bOk" data-t="ok">Ghicit</button></div>
+ <div id="flash" hidden></div>
+ <div id="over" hidden></div>
+</div></div>
+
+<div id="review" class="scr" hidden>
+ <header class="scene"><svg viewBox="0 0 440 366" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="220" cy="126" r="214" fill="#ffe88f"/><path d="M-900 268C-500 206-260 276-90 238S60 220 130 256s120 30 190-8 120-24 210 4 300-50 970 10v50H-900z" fill="#7cbf4a"/><path d="M-900 306C-420 242-180 318-60 268c40-20 84-14 104 14 60-30 300-30 352-6 160 40 400-20 1104 20v64H-900z" fill="#1d9b5e"/><g fill="#0f6b43"><path d="M396 350c-6-80 2-126 20-164 8 56 2 110-4 164z"/><path d="M420 350c0-58 12-92 34-120 2 46-10 84-20 120z"/></g><use id="rvCroc" href="#cJoy" width="440" height="350"/><path d="M-900 331q20-13 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V349H-900z" fill="#23a08a"/><path d="M-900 341q20-11 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V376H-900z" fill="#0f6b5c"/><ellipse cx="34" cy="352" rx="42" ry="11" fill="#0a4f43"/><ellipse cx="34" cy="347" rx="42" ry="11" fill="#a5d94a"/><use href="#frog" x="-6" y="276" width="80" height="71"/></svg></header>
+ <p id="rvName"></p><div class="huge" id="rvPts"></div><h2 id="rvT"></h2>
+ <p data-t="fix">Ceva e greșit? Atinge cuvântul ca să îl schimbi.</p>
+ <ul class="list" id="rvList"></ul><button class="big" id="rvOk" data-t="addP">Adaugă punctele</button>
+</div>
+<div id="score" class="scr" hidden>
+ <header class="scene"><svg viewBox="0 0 440 366" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="220" cy="126" r="214" fill="#ffe88f"/><path d="M-900 268C-500 206-260 276-90 238S60 220 130 256s120 30 190-8 120-24 210 4 300-50 970 10v50H-900z" fill="#7cbf4a"/><path d="M-900 306C-420 242-180 318-60 268c40-20 84-14 104 14 60-30 300-30 352-6 160 40 400-20 1104 20v64H-900z" fill="#1d9b5e"/><g fill="#0f6b43"><path d="M396 350c-6-80 2-126 20-164 8 56 2 110-4 164z"/><path d="M420 350c0-58 12-92 34-120 2 46-10 84-20 120z"/></g><use id="scCroc" href="#cJoy" width="440" height="350"/><path d="M-900 331q20-13 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V349H-900z" fill="#23a08a"/><path d="M-900 341q20-11 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V376H-900z" fill="#0f6b5c"/><ellipse cx="34" cy="352" rx="42" ry="11" fill="#0a4f43"/><ellipse cx="34" cy="347" rx="42" ry="11" fill="#a5d94a"/><use href="#frog" x="-6" y="276" width="80" height="71"/></svg><div id="conf" aria-hidden="true"></div></header>
+ <h2 id="scT"></h2><div class="bars" id="scB"></div><button class="big" id="scOk"></button><button class="link" id="scHome" data-t="toMenu">Înapoi la meniu</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86e061"/><stop offset="1" stop-color="#43b24c"/></linearGradient>
+    <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5ee78"/><stop offset="1" stop-color="#5fc653"/></linearGradient>
+    <clipPath id="hd"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z"/></clipPath>
+    <clipPath id="ns"><path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z"/></clipPath>
+    <clipPath id="scrn"><rect x="102" y="43" width="236" height="104" rx="14"/></clipPath>
+   </defs><symbol id="frog" viewBox="4 268 92 82"><g><g fill="none" stroke="#f0701a" stroke-width="8" stroke-linecap="round"><path  d="M32 316Q14 306 14 284"/><path  d="M68 316q18-10 18-32"/></g>
+    <path d="M26 344c-6-26 6-42 24-42s30 16 24 42q-24 8-48 0z" fill="#ff8a2b"/><path d="M34 344c-2-16 4-26 16-26s18 10 16 26q-16 5-32 0z" fill="#ffd9a0"/>
+    <ellipse cx="50" cy="296" rx="25" ry="17" fill="#ff8a2b"/><circle cx="36" cy="282" r="10" fill="#ff8a2b"/><circle cx="64" cy="282" r="10" fill="#ff8a2b"/><circle cx="37" cy="281" r="6.500" fill="#fffdf3"/><circle cx="63" cy="281" r="6.500" fill="#fffdf3"/><circle cx="39" cy="280" r="3.500" fill="#0b3325"/><circle cx="65" cy="280" r="3.500" fill="#0b3325"/>
+    <path d="M38 298q12 12 24 0-2 11-12 11t-12-11z" fill="#8e0f33"/></g></symbol><symbol id="cPhone" viewBox="0 0 440 350" overflow="visible"><g fill="none" stroke-linecap="round"><g stroke="#2f8f42" stroke-width="38"><path d="M86 324C52 260 62 160 104 108"/><path d="M354 324C388 260 378 160 336 108"/></g>
+   <g stroke="#6bd057" stroke-width="27"><path d="M82 322C48 260 58 160 100 106"/><path d="M350 322C384 260 374 160 332 106"/></g></g>
+   <path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="196" rx="31" ry="32" fill="#fffdf3"/><ellipse cx="270" cy="196" rx="31" ry="32" fill="#fffdf3"/><path d="M142 210q28 26 56 0-6 18-28 18t-28-18zM242 210q28 26 56 0-6 18-28 18t-28-18z" fill="#d9e6c8"/><circle cx="170" cy="182" r="16" fill="#0b3325"/><circle cx="176" cy="176" r="5.500" fill="#fff"/><circle cx="165" cy="189" r="2.500" fill="#fff"/><circle cx="270" cy="182" r="16" fill="#0b3325"/><circle cx="276" cy="176" r="5.500" fill="#fff"/><circle cx="265" cy="189" r="2.500" fill="#fff"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M84 284q4 6 12 9c40 18 208 18 248 0q8-3 12-9" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/>
+   <g fill="#fffdf3"><path d="M110 298l27 6q-4 16-14 19-10-8-13-25z"/><path d="M160 307l27 1q-3 17-13 21-11-6-14-22z"/><path d="M253 308l27-1q-3 16-14 22-10-4-13-21z"/><path d="M303 304l27-6q-3 17-13 25-10-3-14-19z"/></g>
+   <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   <g transform="rotate(-3 220 90)"><rect x="92" y="41" width="256" height="124" rx="24" fill="#061f16"/><rect x="92" y="33" width="256" height="124" rx="24" fill="#14493a"/><path d="M98 52q4-14 18-14h208q14 0 18 14" fill="none" stroke="#3f7d69" stroke-width="3" stroke-linecap="round"/>
+    <rect x="102" y="43" width="236" height="104" rx="14" fill="#17874f"/>
+    <text x="220" y="109" text-anchor="middle" font-family="Grandstander,Shantell Sans,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">? ? ?</text>
+    <path clip-path="url(#scrn)" d="M270 40h34l-46 110h-34z" fill="#fff" opacity=".13"/></g>
+   <rect x="80" y="70" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="80" y="70" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="77" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="78" y="90" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="78" y="90" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="111" cy="97" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="82" y="110" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="82" y="110" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="117" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="322" y="62" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="322" y="62" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="331" cy="69" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="318" y="82" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="318" y="82" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="327" cy="89" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="324" y="102" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="324" y="102" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="333" cy="109" rx="5.500" ry="4.500" fill="#fffdf3"/>
+   </symbol><symbol id="cUp" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="196" rx="31" ry="32" fill="#fffdf3"/><ellipse cx="270" cy="196" rx="31" ry="32" fill="#fffdf3"/><path d="M142 210q28 26 56 0-6 18-28 18t-28-18zM242 210q28 26 56 0-6 18-28 18t-28-18z" fill="#d9e6c8"/><circle cx="170" cy="182" r="16" fill="#0b3325"/><circle cx="176" cy="176" r="5.500" fill="#fff"/><circle cx="165" cy="189" r="2.500" fill="#fff"/><circle cx="270" cy="182" r="16" fill="#0b3325"/><circle cx="276" cy="176" r="5.500" fill="#fff"/><circle cx="265" cy="189" r="2.500" fill="#fff"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M84 284q4 6 12 9c40 18 208 18 248 0q8-3 12-9" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/>
+   <g fill="#fffdf3"><path d="M110 298l27 6q-4 16-14 19-10-8-13-25z"/><path d="M160 307l27 1q-3 17-13 21-11-6-14-22z"/><path d="M253 308l27-1q-3 16-14 22-10-4-13-21z"/><path d="M303 304l27-6q-3 17-13 25-10-3-14-19z"/></g>
+   <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   </symbol><symbol id="cPeek" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="196" rx="31" ry="32" fill="#fffdf3"/><ellipse cx="270" cy="196" rx="31" ry="32" fill="#fffdf3"/><path d="M142 210q28 26 56 0-6 18-28 18t-28-18zM242 210q28 26 56 0-6 18-28 18t-28-18z" fill="#d9e6c8"/><circle cx="163" cy="205" r="16" fill="#0b3325"/><circle cx="169" cy="199" r="5.500" fill="#fff"/><circle cx="158" cy="212" r="2.500" fill="#fff"/><circle cx="263" cy="205" r="16" fill="#0b3325"/><circle cx="269" cy="199" r="5.500" fill="#fff"/><circle cx="258" cy="212" r="2.500" fill="#fff"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M84 284q4 6 12 9c40 18 208 18 248 0q8-3 12-9" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/>
+   <g fill="#fffdf3"><path d="M110 298l27 6q-4 16-14 19-10-8-13-25z"/><path d="M160 307l27 1q-3 17-13 21-11-6-14-22z"/><path d="M253 308l27-1q-3 16-14 22-10-4-13-21z"/><path d="M303 304l27-6q-3 17-13 25-10-3-14-19z"/></g>
+   <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   </symbol><symbol id="cJoy" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="270" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="160" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 160 180)"/><ellipse cx="260" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 260 180)"/><path d="M150 204q20-26 40 0M250 204q20-26 40 0" fill="none" stroke="#0b3325" stroke-width="8" stroke-linecap="round"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M92 280q128 36 256 0-10 62-128 62T92 280z" fill="#8e0f33"/><ellipse cx="220" cy="342" rx="58" ry="25" fill="#ff7f8f"/><path d="M92 280q128 36 256 0" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/><g fill="#fffdf3"><path d="M116 288l27 6q-4 16-14 19-10-8-13-25z"/><path d="M164 297l27 2q-3 17-13 21-11-6-14-23z"/><path d="M249 299l27-2q-3 17-14 23-10-4-13-21z"/><path d="M297 294l27-6q-3 17-13 25-10-3-14-19z"/></g><path d="M84 272q2 8 10 9M356 272q-2 8-10 9" fill="none" stroke="#14532d" stroke-width="5" stroke-linecap="round"/><ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   </symbol><symbol id="cSad" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="196" rx="31" ry="32" fill="#fffdf3"/><ellipse cx="270" cy="196" rx="31" ry="32" fill="#fffdf3"/><path d="M142 210q28 26 56 0-6 18-28 18t-28-18zM242 210q28 26 56 0-6 18-28 18t-28-18z" fill="#d9e6c8"/><circle cx="170" cy="206" r="16" fill="#0b3325"/><circle cx="176" cy="200" r="5.500" fill="#fff"/><circle cx="165" cy="213" r="2.500" fill="#fff"/><circle cx="270" cy="206" r="16" fill="#0b3325"/><circle cx="276" cy="200" r="5.500" fill="#fff"/><circle cx="265" cy="213" r="2.500" fill="#fff"/><path d="M137 190c4-34 60-40 66-4-20-4-46 2-66 20zM303 190c-4-34-60-40-66-4 20-4 46 2 66 20z" fill="#79d95b"/><path d="M137 206c20-18 46-24 66-20M303 206c-20-18-46-24-66-20" fill="none" stroke="#2f8f42" stroke-width="5" stroke-linecap="round"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M150 312q70-34 140 0" fill="none" stroke="#14532d" stroke-width="7" stroke-linecap="round"/><path d="M178 302l22-5q-1 15-10 20-9-5-12-15zM240 297l22 5q-3 11-12 15-9-5-10-20z" fill="#fffdf3"/><g transform="translate(-44 -78) scale(1.25)"><path d="M146 226c12 16 12 28 0 28s-12-12 0-28z" fill="#9fe4ff"/><path d="M141 240q0 7 5 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g><ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   </symbol><symbol id="cZzz" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="270" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="160" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 160 180)"/><ellipse cx="260" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 260 180)"/><path d="M150 200q20 18 40 0M250 200q20 18 40 0" fill="none" stroke="#0b3325" stroke-width="8" stroke-linecap="round"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M84 284q4 6 12 9c40 18 208 18 248 0q8-3 12-9" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/>
+   <g fill="#fffdf3"><path d="M110 298l27 6q-4 16-14 19-10-8-13-25z"/><path d="M160 307l27 1q-3 17-13 21-11-6-14-22z"/><path d="M253 308l27-1q-3 16-14 22-10-4-13-21z"/><path d="M303 304l27-6q-3 17-13 25-10-3-14-19z"/></g>
+   <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   <g fill="none" stroke="#ffd338" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M324 158h26l-26 28h26"/><path d="M366 116h20l-20 22h20" stroke-width="7"/></g></symbol><symbol id="cCup" viewBox="0 0 440 350" overflow="visible"><g fill="none" stroke-linecap="round"><path d="M88 326C30 250 60 130 146 98M352 326C410 250 380 130 294 98" stroke="#2f8f42" stroke-width="38"/><path d="M84 324C26 248 56 128 142 96M348 324C406 248 376 128 290 96" stroke="#6bd057" stroke-width="27"/></g><g><path d="M152 40c-46-6-46 62 14 62M288 40c46-6 46 62-14 62" fill="none" stroke="#c98200" stroke-width="13" stroke-linecap="round"/><path d="M148 20h144c4 60-20 98-54 106v18h22q10 0 10 12v10H170v-10q0-12 10-12h22v-18c-34-8-58-46-54-106z" fill="#ffc21f"/><path d="M262 20h30c4 60-20 98-54 106v18h22q10 0 10 12v10h-36c-6-20-6-30 0-44 22-18 30-60 28-102z" fill="#e69a00"/><path d="M168 32c0 34 6 56 20 70" fill="none" stroke="#fff3bd" stroke-width="9" stroke-linecap="round"/><ellipse cx="220" cy="20" rx="72" ry="10" fill="#b87400"/><path d="M220 44l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z" fill="#fffdf3"/></g><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
+   <g clip-path="url(#hd)"><path d="M90 140h260v18q-130 30-260 14z" fill="#1d6b35" opacity=".5"/><g fill="#3ba548"><ellipse cx="220" cy="208" rx="9" ry="6"/><ellipse cx="205" cy="222" rx="7" ry="4.500"/><ellipse cx="235" cy="222" rx="7" ry="4.500"/></g></g>
+   <ellipse cx="170" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="270" cy="198" rx="35" ry="36" fill="#2f8f42"/><ellipse cx="170" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="270" cy="197" rx="31" ry="32" fill="#79d95b"/><ellipse cx="160" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 160 180)"/><ellipse cx="260" cy="180" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-24 260 180)"/><path d="M150 204q20-26 40 0M250 204q20-26 40 0" fill="none" stroke="#0b3325" stroke-width="8" stroke-linecap="round"/><path d="M66 300c0-46 62-72 154-72s154 26 154 72-62 60-154 60S66 346 66 300z" fill="#2f8f42" opacity=".45"/>
+   <path d="M70 296c0-42 60-64 150-64s150 22 150 64-60 62-150 62S70 338 70 296z" fill="url(#sn)"/>
+   <g clip-path="url(#ns)"><path d="M88 288c40 28 224 28 264 0 30 20 20 80 0 90H88c-20-10-30-70 0-90z" fill="#4bb44d"/><ellipse cx="160" cy="250" rx="46" ry="9" fill="#fff" opacity=".28" transform="rotate(-8 160 250)"/></g>
+   <ellipse cx="188" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="252" cy="255" rx="13" ry="9.500" fill="#4bb44d"/><ellipse cx="189" cy="257" rx="9" ry="6" fill="#14532d"/><ellipse cx="251" cy="257" rx="9" ry="6" fill="#14532d"/>
+   <path d="M92 280q128 36 256 0-10 62-128 62T92 280z" fill="#8e0f33"/><ellipse cx="220" cy="342" rx="58" ry="25" fill="#ff7f8f"/><path d="M92 280q128 36 256 0" fill="none" stroke="#14532d" stroke-width="6" stroke-linecap="round"/><g fill="#fffdf3"><path d="M116 288l27 6q-4 16-14 19-10-8-13-25z"/><path d="M164 297l27 2q-3 17-13 21-11-6-14-23z"/><path d="M249 299l27-2q-3 17-14 23-10-4-13-21z"/><path d="M297 294l27-6q-3 17-13 25-10-3-14-19z"/></g><path d="M84 272q2 8 10 9M356 272q-2 8-10 9" fill="none" stroke="#14532d" stroke-width="5" stroke-linecap="round"/><ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
+   <rect x="130" y="74" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="130" y="74" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="158" cy="80.5" rx="5" ry="4" fill="#fffdf3"/><rect x="130" y="91" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="130" y="91" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="158" cy="97.5" rx="5" ry="4" fill="#fffdf3"/><rect x="130" y="108" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="130" y="108" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="158" cy="114.5" rx="5" ry="4" fill="#fffdf3"/><rect x="274" y="74" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="274" y="74" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="282" cy="80.5" rx="5" ry="4" fill="#fffdf3"/><rect x="274" y="91" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="274" y="91" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="282" cy="97.5" rx="5" ry="4" fill="#fffdf3"/><rect x="274" y="108" width="36" height="17" rx="8.500" fill="#3b9c43"/><rect x="274" y="108" width="36" height="13" rx="6.500" fill="#7ddb5d"/><ellipse cx="282" cy="114.5" rx="5" ry="4" fill="#fffdf3"/></symbol></svg>
+
+<script>
+{
+/* ---------- CUVINTELE: fiecare limbă are listele ei.
+   nume, ușoare, medii, grele. Despărțite prin virgulă, maximum 2 cuvinte ---------- */
+const WORDS={
+ro:{
+ ras:["De râs",
+  "muci,râgâit,sughiț,mâncărime,purici,chiloți,burtă,chelie,toaletă,bebeluș,bețiv,mustață,limbă,tocuri,sforăit,strănut,căscat",
+  "gripă,diaree,macarena,leșin,lunatic,ruj,perucă,mușchi,dietă,transpirație,căzătură,pupic,selfie,fustă,scobitoare,șosete ude,gâdilici,tunsoare",
+  "mahmureală,soacră,bârfă,cumătru,panică,lăudăros,îndrăgostit,zgârcit,gelos,leneș,mincinos,rușine,pantofi strâmți"],
+ animale:["Animale",
+  "pinguin,cangur,elefant,maimuță,șarpe,crocodil,broască,cocoș,găină,porc,vacă,cal,girafă,leu,iepure,albină,pisică,câine,rață,gorilă",
+  "urs,arici,melc,fluture,păianjen,rechin,delfin,caracatiță,crab,vultur,bufniță,struț,flamingo,papagal,cămilă,rinocer,veveriță,lup,șoarece,liliac,țânțar,omidă,țestoasă,păun,furnică",
+  "vulpe,cameleon,koala,berbec,curcan,scorpion,cârtiță,meduză"],
+ actiuni:["Acțiuni",
+  "înot,dans,somn,duș,alergare,plâns,râs,sărut,aplauze,salut,flotări,săritură,cântec,baie",
+  "pescuit,cusut,machiaj,bărbierit,masaj,șoaptă,tuse,îmbrățișare,meditație,plimbare,fluierat,curățenie,cumpărături,parcare,ceartă,trezire,gătit,cățărare,petrecere,vânătoare,săpat",
+  "rugăciune,mutare,rătăcire,spionaj,așteptare,împăcare,examen,jurământ,evadare,cerșit"],
+ meserii:["Meserii",
+  "bucătar,pompier,polițist,dentist,frizer,șofer,fotograf,pescar,clovn,chelner,DJ",
+  "medic,profesor,pilot,dirijor,pictor,grădinar,zugrav,mecanic,astronaut,scafandru,croitor,brutar,barman,magician,arbitru,poștaș,curier,cioban,stewardesă,antrenor,hipnotizator,tâmplar,zidar",
+  "judecător,bibliotecar,electrician,instalator,secretară,detectiv,programator,reporter,actor,veterinar,paznic,gunoier,vameș,farmacist,vânzător"],
+ mancare:["Mâncare",
+  "pizza,înghețată,spaghete,banană,ardei iute,ceapă,pepene,cafea,șampanie,gumă,lămâie,porumb",
+  "ouă,clătite,supă,floricele,struguri,cocos,ceai,burger,shaorma,grătar,tort,acadea,morcov,sushi,mămăligă,covrig,ciocolată,miere,usturoi,cireșe,omletă",
+  "sarmale,plăcintă,gogoașă,ananas,colțunași,brânză,iaurt,avocado,cozonac,zeamă,pâine,castravete"],
+ obiecte:["Obiecte",
+  "umbrelă,aspirator,oglindă,foarfece,ciocan,periuță,pernă,telefon,chitară,tobe,pian,ochelari,carte,scară,mătură",
+  "ceas,telecomandă,uscător,lumânare,pahar,căști,geantă,portofel,cheie,pieptene,furculiță,tigaie,ventilator,leagăn,hamac,bec,cântar,lopată,găleată,fermoar,papuci,cravată,lift",
+  "frigider,cuptor,calculator,lacăt,sticlă,mixer,saltea,priză,robinet,nasture,ac"],
+ sport:["Sport",
+  "fotbal,baschet,volei,tenis,box,karate,schi,yoga,haltere,călărie,ciclism,balet",
+  "sumo,snowboard,patinaj,golf,bowling,biliard,surf,parașutism,alpinism,role,skateboard,trambulină,maraton,frisbee,karting,carusel,tobogan,breakdance,tango,hochei,lupte,sanie,arc",
+  "șah,gimnastică,ping pong,zmeu,paintball,cartonaș roșu,penalti,badminton,zaruri,medalie,antrenament"],
+ personaje:["Personaje",
+  "vampir,zombi,fantomă,pirat,robot,ninja,cowboy,rege,supererou,Moș Crăciun,mumie",
+  "Pinocchio,Cenușăreasa,Scufița Roșie,Robin Hood,Frankenstein,vârcolac,vrăjitoare,zână,sirenă,balaur,uriaș,pitic,prințesă,cavaler,extraterestru,unicorn,regină,statuie,înger,drac,faraon,gladiator,samurai,Motanul Încălțat",
+  "Păcală,Făt Frumos,Ileana Cosânzeana,Harap Alb,Baba Iarna,Sherlock Holmes,schelet,spiriduș,Aladin,călugăr,soldat"],
+ noi:["De la noi",
+  "horă,nuntă,mireasă,tractor,acordeon,vin,oaie,căruță",
+  "mărțișor,colindători,plugușor,bunică,coasă,fântână,rutieră,murături,nai,toast,coadă,covor,barză,greblă,butoi,ouă roșii,saună,semințe,sobă,țambal,lăutar",
+  "hram,beci,naș,vecină,basma,opinci,cușmă,colet,stână,sorcovă,groapă,piață,poartă"],
+ idei:["Idei și emoții",
+  "furie,frică,surpriză,liniște,magnet,cutremur",
+  "ecou,umbră,vis,virus,parolă,lene,vacanță,secret,plictiseală,dor,libertate,curaj,soare,foame",
+  "noroc,bucurie,memorie,minciună,viitor,răbdare,întârziere,coșmar,supărare,trădare,ghinion,vineri,reducere,mândrie"]
+},
+en:{
+ laugh:["Just for laughs",
+  "burp,hiccups,tickling,itchy,fleas,underwear,belly,bald,toilet,baby,mustache,tongue,wedgie",
+  "runny nose,moonwalk,fainting,sleepwalking,wet socks,bad breath,diet,lipstick,high heels,photobomb,snoring,bad haircut,stinky feet,brain freeze,air guitar",
+  "mother-in-law,gossip,show-off,crush,cheapskate,lazy,awkward,stage fright,tight shoes,plot twist,small talk,nosy neighbor"],
+ zoo:["Animals",
+  "shark,kangaroo,gorilla,snake,penguin,rabbit,elephant,frog,chicken,crab,duck,lion,owl,butterfly,dinosaur",
+  "sloth,octopus,raccoon,skunk,flamingo,ostrich,hedgehog,woodpecker,jellyfish,seal,scorpion,peacock,mosquito,bat,turtle,squirrel,beaver,llama",
+  "chameleon,platypus,anteater,walrus,moose,narwhal,hamster,meerkat,pelican,firefly"],
+ do:["Actions",
+  "sneeze,yawn,swim,dance,clap,cry,jump,hug,wink,sleep,whistle,crawl",
+  "juggle,shave,knit,dig,whisper,hitchhike,babysit,vacuum,paint,row,sew,meditate,tiptoe,scratch,salute,surrender,argue",
+  "propose,apologize,hide,negotiate,daydream,eavesdrop,procrastinate,celebrate,wait,improvise,forget"],
+ jobs:["Jobs",
+  "firefighter,chef,doctor,singer,pilot,photographer,waiter,clown,hairdresser,police officer",
+  "lifeguard,plumber,astronaut,janitor,barista,magician,mail carrier,farmer,drummer,surgeon,dentist,bodyguard,mime artist,tailor,stuntman,diver,baker,lumberjack,beekeeper",
+  "lawyer,detective,librarian,spy,accountant,translator,architect,scientist,electrician,critic,tour guide,referee"],
+ food:["Food",
+  "pizza,spaghetti,banana,ice cream,popcorn,hot dog,corn,lemon,burger,watermelon,taco,coffee",
+  "pancake,lollipop,sushi,bubble gum,coconut,pretzel,onion,lobster,fried egg,hot sauce,milkshake,birthday cake,noodles,peanut butter,marshmallow,donut,steak",
+  "avocado,garlic,pineapple,cheese,oatmeal,pickle,fortune cookie,leftovers,buffet,honey,salad"],
+ home:["Around the house",
+  "umbrella,toothbrush,scissors,hammer,mirror,pillow,guitar,ladder,broom,piano,glasses,door",
+  "hammock,toaster,blender,lawnmower,rocking chair,remote control,corkscrew,candle,zipper,suitcase,bathtub,headphones,flashlight,alarm clock,shopping cart,light bulb,hair dryer,necklace",
+  "doorbell,magnet,curtain,battery,printer,doormat,fridge,paper clip,thermometer,puzzle,drawer,fire alarm"],
+ sport:["Sports and fun",
+  "soccer,basketball,tennis,golf,boxing,karate,skiing,bowling,yoga,surfing,baseball,weightlifting",
+  "archery,fencing,hula hoop,skateboard,ice skating,sumo,fishing,frisbee,volleyball,rock climbing,horse racing,trampoline,jump rope,dodgeball,ballet,hockey,paintball,cheerleader,wrestling",
+  "chess,cricket,rugby,marathon,curling,snorkeling,relay race,red card,darts,overtime,hide-and-seek"],
+ legends:["Legends",
+  "vampire,zombie,ghost,pirate,robot,ninja,mummy,king,witch,superhero,mermaid,alien,cowboy",
+  "werewolf,dragon,unicorn,knight,fairy,giant,Cupid,Robin Hood,Frankenstein,Bigfoot,genie,Medusa,leprechaun,gladiator,caveman,Cinderella,Pinocchio,tooth fairy,snowman,scarecrow",
+  "Sherlock Holmes,King Arthur,headless horseman,time traveler,gargoyle,troll,invisible man,Cleopatra,Zeus"],
+ trip:["On the road",
+  "airplane,train,bicycle,beach,motorcycle,helicopter,boat,map,tent",
+  "escalator,roller coaster,airport,parachute,submarine,sunburn,passport,traffic jam,flat tire,palm tree,seasickness,campfire,elevator,backpack,volcano,waterfall,desert,hotel,canoe",
+  "jet lag,lost luggage,tourist,parking ticket,souvenir,shortcut,compass,road trip,customs,pyramid,lighthouse,window seat"],
+ party:["Party time",
+  "balloon,fireworks,present,DJ,wedding,karaoke,limbo,Santa Claus,selfie",
+  "snowball fight,Easter egg,piñata,surprise party,conga line,costume,trick-or-treat,Christmas tree,slow dance,confetti,turkey,magic trick,face paint,disco ball,sleepover",
+  "New Year,April Fools,Valentine,Thanksgiving,reunion,blind date,hangover,prom,housewarming,invitation,anniversary"],
+ ideas:["Ideas and feelings",
+  "fear,anger,love,surprise,silence,earthquake,rain,wind",
+  "echo,shadow,dream,virus,boredom,secret,vacation,freedom,courage,luck,password,storm,hunger",
+  "jealousy,gravity,memory,lie,future,patience,nightmare,karma,deadline,betrayal,bad luck,discount,eclipse,Monday,confusion"]
+},
+ru:{
+ smeh:["Для смеха",
+  "икота,отрыжка,щекотка,блохи,трусы,лысина,пузо,унитаз,младенец,усы,язык,сопли,чихание,храп",
+  "обморок,лунатик,мокрые носки,диета,помада,каблуки,парик,мускулы,селфи,плохая причёска,понос,зевота,щёки,лезгинка,макарена,прыщ",
+  "похмелье,тёща,сплетня,хвастун,влюблённый,жадина,лентяй,ревнивец,паника,врун,узкие туфли,зануда"],
+ zveri:["Звери",
+  "медведь,заяц,петух,корова,обезьяна,змея,слон,кот,собака,лягушка,пингвин,курица,лев,свинья,утка",
+  "ёжик,белка,волк,лиса,жираф,краб,осьминог,комар,сова,павлин,страус,черепаха,паук,бабочка,верблюд,пчела,дятел,гусь,лось,хомяк",
+  "хамелеон,крот,бобёр,тюлень,енот,рысь,кузнечик,аист,суслик,морж,улитка"],
+ delo:["Действия",
+  "плавание,танец,сон,бег,плач,смех,поцелуй,аплодисменты,прыжок,душ,песня,отжимания",
+  "рыбалка,шитьё,бритьё,массаж,шёпот,кашель,объятие,медитация,прогулка,свист,уборка,стирка,покупки,драка,макияж,стрижка,падение,погоня,укол",
+  "молитва,ремонт,переезд,ссора,экзамен,ожидание,прощание,спор,подслушивание,очередь,свидание,побег"],
+ rabota:["Профессии",
+  "повар,врач,пожарный,певец,лётчик,фотограф,водитель,клоун,официант,рыбак",
+  "парикмахер,учитель,дирижёр,художник,космонавт,сапожник,дворник,маляр,плотник,почтальон,фокусник,дрессировщик,пекарь,шахтёр,пастух,таксист,хирург,водолаз,барабанщик,садовник",
+  "судья,сыщик,библиотекарь,сантехник,электрик,бухгалтер,программист,переводчик,сторож,журналист,ветеринар,продавец,режиссёр"],
+ eda:["Вкусно",
+  "арбуз,банан,мороженое,пицца,лимон,спагетти,яйцо,кофе,кукуруза,торт",
+  "борщ,пельмени,блины,шашлык,квас,семечки,огурец,икра,чеснок,горчица,сгущёнка,бублик,чай,суши,сосиска,орехи,попкорн,жвачка",
+  "окрошка,холодец,селёдка,винегрет,каша,гречка,мёд,кисель,сало,творог,пряник,компот,сметана"],
+ dom:["Дома",
+  "зонт,молоток,ножницы,зеркало,подушка,гитара,очки,лестница,расчёска,телефон",
+  "утюг,пылесос,швабра,ведро,топор,чайник,свеча,тапочки,будильник,пианино,молния,замок,лампочка,сковорода,чемодан,весы,качели,пульт,ключ",
+  "холодильник,ковёр,розетка,батарея,шкаф,дверной звонок,иголка,магнит,штора,термометр,кран,диван"],
+ sport:["Спорт и игры",
+  "футбол,хоккей,баскетбол,бокс,теннис,лыжи,йога,штанга,каратэ,волейбол,велосипед",
+  "фигурист,боулинг,бильярд,гребля,фехтование,сумо,борьба,скакалка,гимнастика,сноуборд,самбо,санки,ролики,прятки,альпинизм,парашют,верховая езда,снежки,бадминтон,дзюдо",
+  "шахматы,марафон,биатлон,кёрлинг,эстафета,регби,красная карточка,пенальти,рекорд,трамплин,метание копья,домино,карусель"],
+ skazki:["Сказки и герои",
+  "Баба-яга,Дед Мороз,Снегурочка,Колобок,вампир,зомби,пират,робот,принцесса,король,привидение",
+  "Змей Горыныч,Кощей Бессмертный,Буратино,Золушка,Красная Шапочка,Золотая рыбка,леший,водяной,богатырь,русалка,великан,гном,мумия,рыцарь,ведьма,оборотень,джинн,фея,ниндзя,Царевна-лягушка,домовой,супергерой",
+  "Емеля,Иван-дурак,Дюймовочка,Репка,Кот учёный,Курочка Ряба,Конёк-Горбунок,Спящая красавица,Снежная королева,Шерлок Холмс,Робинзон"],
+ nashe:["Наше",
+  "матрёшка,баня,снеговик,самовар,балалайка,валенки,шапка-ушанка",
+  "дача,гармошка,частушка,огород,маршрутка,электричка,веник,хоровод,печка,сани,тулуп,бабушка,подъезд,домофон,субботник,сугроб,гололёд,лапти",
+  "деревня,грибник,картошка,соленья,авоська,сквозняк,погреб,тазик,поликлиника,сосед сверху"],
+ prazdnik:["Праздник",
+  "свадьба,салют,подарок,шарик,ёлка,диджей,караоке,невеста",
+  "жених,тост,шампанское,бенгальский огонь,хлопушка,фокус,костюм,выпускной,оливье,конфетти,медленный танец,букет,маска,гирлянда,день рождения,тамада",
+  "юбилей,новоселье,Масленица,Новый год,Пасха,сюрприз,корпоратив,отпуск,каникулы,встреча одноклассников"],
+ mysli:["Мысли и чувства",
+  "страх,злость,любовь,радость,тишина,дождь,ветер",
+  "эхо,тень,мечта,скука,секрет,лень,удача,храбрость,голод,пароль,вирус,гроза,землетрясение,холод",
+  "ревность,обида,память,ложь,будущее,терпение,кошмар,скидка,предательство,понедельник,гордость,совесть,тоска,затмение"]
+},
+};
+/* ---------- TEXTELE JOCULUI ---------- */
+const ruN=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const TEXT={
+ro:{dareH:"Provocări",dare:"Provocare",dareN:"Cam la fiecare al patrulea cuvânt apare o provocare. Dacă reușiți, primiți 2 puncte.",dareR:"Uneori, sub cuvânt apare o provocare, de exemplu „Într-un picior”. Echipa arată cuvântul exact așa. Dacă crocodilul ghicește, primiți 2 puncte.",dares:["Cu o singură mână", "Într-un picior", "Stând jos", "În genunchi", "Doar cu fața", "Fără să râdeți", "Cu limba scoasă", "Cu ochii închiși", "Cu o mână pe cap", "Dansând", "Ca un robot", "Ca o bunică", "Ca o balerină", "Ca un pinguin", "Ca o maimuță", "Cu spatele la crocodil", "Arată unul singur", "Ținându-vă de mână", "Toți, aceeași mișcare"],tag:"Crocodilul nu aude. Arată-i!",
+  play:"Joacă",
+  cont:"Continuă jocul",
+  rules:"Reguli",
+  back:"Înapoi",
+  setup:"Pregătire",
+  teams:"Echipe",
+  addT:"Adaugă o echipă",
+  words:"Cuvinte",
+  mineP:"Câte un cuvânt pe rând",local:"Se păstrează doar pe acest telefon.",
+  timeH:"Timp pentru o tură",
+  roundsH:"Câte runde",
+  tiltOn:"Pornește înclinarea",
+  sound:"Sunet",
+  short:"Pe scurt",
+  shortP:"Unul e crocodilul și ține telefonul deasupra capului. El ghicește. Colegii lui văd cuvântul și îl arată prin gesturi.",
+  yesH:"Ai voie",
+  noH:"Nu ai voie",
+  howH:"Cum răspunzi",
+  whoH:"Cine joacă și când",
+  whoP:"Echipele joacă pe rând, cu câte un jucător:",
+  whoP2:"Runda se termină când a ghicit fiecare jucător. Dacă o echipă are mai puțini oameni, unii joacă încă o dată, ca echipele să aibă ture egale.",
+  ptsH:"Puncte",
+  ptsP:"Cuvânt ghicit: 1 punct. Pas: 0 puncte. Câștigă echipa cu cele mai multe puncte după ultima rundă.",
+  gotIt:"Am înțeles",
+  okC:"Ghicit:",
+  down:"înclină în jos, spre podea.",
+  noC:"Pas:",
+  up:"înclină în sus, spre tavan.",
+  ready:"Suntem gata",
+  menu:"Meniu",
+  no:"Pas",
+  ok:"Ghicit",
+  hNo:"În sus: pas",
+  hOk:"În jos: ghicit",
+  pause:"Pauză",
+  fix:"Ceva e greșit? Atinge cuvântul ca să îl schimbi.",
+  addP:"Adaugă punctele",
+  toMenu:"Înapoi la meniu",
+  start:"Începe jocul",
+  noTime:"Fără timp",
+  sec:"s",
+  mineN:"Cuvintele mele",
+  tName:"Numele echipei",
+  del:"Șterge echipa",
+  players:"Jucători",
+  all:"Toate categoriile, amestecate.",
+  some:"Categorii alese: ",
+  mixed:"Jocul alege singur cuvinte ușoare, medii și grele.",
+  on:"Pornit",
+  off:"Oprit",
+  timeN:"Câte cuvinte ghiciți până expiră timpul?",
+  noTimeN:"Fără grabă: 8 cuvinte la fiecare tură, unul după altul.",
+  roundN:"Într-o rundă ghicește fiecare jucător.",
+  min10:"Alege minimum 10 cuvinte",
+  catO:"Alege categoriile",
+  catH:"Ascunde categoriile",
+  team:"Echipa",
+  player:"jucătorul",
+  pick:"Alegeți crocodilul",
+  tiltY:"Înclinarea merge!",
+  tiltT:"Înclinarea telefonului",
+  tiltTry:"Probează: înclină în jos, apoi în sus. Pătratul își schimbă culoarea.",
+  tiltAsk:"Apasă o dată, ca să răspunzi prin înclinare.",
+  tiltPc:"Funcționează pe telefon. Pe calculator joci cu butoanele sau cu săgețile jos și sus.",
+  tiltNo:"Aici înclinarea nu e disponibilă. Deschide jocul în Safari sau Chrome. Până atunci joci cu butoanele.",
+  tiltDeny:"Nu am primit acordul. Mai apasă o dată și alege „Permite”.",
+  liftH:"Ridică telefonul deasupra capului, pe orizontală",
+  lift:"Ridică telefonul deasupra capului",
+  auto:"Numărătoarea pornește singură când îl ții drept.",
+  friend:"Un prieten apasă butoanele când ghicești.",
+  go:"Start",
+  hap:"Hap! Timpul a expirat",
+  turnEnd:"Gata tura!",
+  lower:"Coboară telefonul și vezi rezultatul.",
+  resume:"Continuă",
+  endTurn:"Încheie tura",
+  missed:"Neghicit",
+  score:"Scorul",
+  nobody:"Nimeni n-a ghicit nimic!",
+  tie:"Egalitate: ",
+  and:" și ",
+  again:"Joacă din nou",
+  next:"Urmează ",
+  names:["Crocii", "Caimanii", "Broscuțele", "Șopârlele", "Iguanele", "Țestoasele"],demo:["pinguin", "pizza", "vampir", "selfie", "cioban", "balet"],
+  yes:["Gesturi și mimică", "Să te miști, să sari, să dansezi", "Să arăți pe degete câte cuvinte sunt", "Să dai din cap când e aproape"],
+  nope:["Să vorbești sau să explici cu vorbe", "Să șoptești sau să faci sunete", "Să scrii litere în aer", "Să arăți cu degetul chiar obiectul"],
+  say:[["Pas!", "Altul!", "N-a mers!", "Mai departe!", "Lasă!", "Ups!", "Nu-i nimic!", "Of, of, of!", "Aiurea!", "Uităm!", "Ce-a fost asta?", "Data viitoare!"], ["Ghicit!", "Ai nimerit!", "Bravo!", "Boom!", "Exact!", "Ești geniu!", "În plin!", "Uraaa!", "Ce minte!", "Da, da, da!", "Ești tare!", "Ca la carte!"]],
+  pts:n=>n===1?'1 punct':(n===0||n%100>0&&n%100<20)?n+' puncte':n+' de puncte',nw:n=>n===1?'1 cuvânt':(n===0||n%100>0&&n%100<20)?n+' cuvinte':n+' de cuvinte',
+  total:(n,m)=>`În total ${n}${n%100>0&&n%100<20?'':' de'} ture, cam ${m}${m%100>0&&m%100<20?'':' de'} minute.`,round:(a,b)=>`Runda ${a} din ${b}`,croc:(a,b)=>`Crocodil: jucătorul ${a} din ${b}`,guessed:n=>T.pts(n).replace(/^\d+ /,''),roundEnd:n=>`Gata runda ${n}!`,win:n=>`Câștigă ${n}!`},
+en:{dareH:"Challenges",dare:"Challenge",dareN:"About every fourth word comes with a challenge. Pull it off and you get 2 points.",dareR:"Sometimes a challenge appears under the word, such as “On one leg”. The team must act the word out that way. If the croc guesses it, you get 2 points.",dares:["One hand only", "On one leg", "Sitting down", "On your knees", "Face only", "No laughing", "Tongue out", "Eyes closed", "One hand on your head", "While dancing", "Like a robot", "Like a grandma", "Like a ballerina", "Like a penguin", "Like a monkey", "Back to the croc", "Only one person acts", "Holding hands", "Everyone, same move"],tag:"The croc can't hear. Show him!",
+  play:"Play",
+  cont:"Continue",
+  rules:"Rules",
+  back:"Back",
+  setup:"Setup",
+  teams:"Teams",
+  addT:"Add a team",
+  words:"Words",
+  mineP:"One word per line",local:"Saved only on this phone.",
+  timeH:"Time per turn",
+  roundsH:"Rounds",
+  tiltOn:"Turn on tilting",
+  sound:"Sound",
+  short:"In short",
+  shortP:"One player is the croc and holds the phone above their head. The croc guesses. Teammates see the word and act it out.",
+  yesH:"Allowed",
+  noH:"Not allowed",
+  howH:"How to answer",
+  whoH:"Who plays when",
+  whoP:"Teams take turns, one player at a time:",
+  whoP2:"A round ends when every player has guessed. If a team has fewer people, some play again so that all teams get equal turns.",
+  ptsH:"Points",
+  ptsP:"Correct word: 1 point. Pass: 0 points. The team with the most points after the last round wins.",
+  gotIt:"Got it",
+  okC:"Correct:",
+  down:"tilt down, toward the floor.",
+  noC:"Pass:",
+  up:"tilt up, toward the ceiling.",
+  ready:"We're ready",
+  menu:"Menu",
+  no:"Pass",
+  ok:"Correct",
+  hNo:"Up: pass",
+  hOk:"Down: correct",
+  pause:"Pause",
+  fix:"Something wrong? Tap a word to change it.",
+  addP:"Add the points",
+  toMenu:"Back to menu",
+  start:"Start the game",
+  noTime:"No timer",
+  sec:"s",
+  mineN:"My own words",
+  tName:"Team name",
+  del:"Remove team",
+  players:"Players",
+  all:"All categories, mixed.",
+  some:"Categories chosen: ",
+  mixed:"The game picks easy, medium and hard words by itself.",
+  on:"On",
+  off:"Off",
+  timeN:"How many words can you guess before time runs out?",
+  noTimeN:"No rush: 8 words per turn, one after another.",
+  roundN:"Every player guesses once per round.",
+  min10:"Choose at least 10 words",
+  catO:"Choose categories",
+  catH:"Hide categories",
+  team:"Team",
+  player:"player",
+  pick:"Pick the croc",
+  tiltY:"Tilting works!",
+  tiltT:"Phone tilting",
+  tiltTry:"Try it: tilt down, then up. The box changes color.",
+  tiltAsk:"Tap once to answer by tilting.",
+  tiltPc:"Works on a phone. On a computer, use the buttons or the down and up arrow keys.",
+  tiltNo:"Tilting is not available here. Open the game in Safari or Chrome. Until then, play with the buttons.",
+  tiltDeny:"No permission yet. Tap again and choose “Allow”.",
+  liftH:"Hold the phone sideways above your head",
+  lift:"Hold the phone above your head",
+  auto:"The countdown starts by itself when you hold it still.",
+  friend:"A friend taps the buttons when you guess.",
+  go:"Start",
+  hap:"Chomp! Time's up",
+  turnEnd:"Turn over!",
+  lower:"Lower the phone and see the result.",
+  resume:"Resume",
+  endTurn:"End the turn",
+  missed:"Missed",
+  score:"Score",
+  nobody:"Nobody guessed anything!",
+  tie:"It's a tie: ",
+  and:" and ",
+  again:"Play again",
+  next:"Next: ",
+  names:["Gators", "Caimans", "Froggies", "Lizards", "Iguanas", "Turtles"],demo:["penguin", "taco", "pirate", "karaoke", "yoga", "robot"],
+  yes:["Gestures and faces", "Move, jump and dance", "Show the number of words on your fingers", "Nod when the guess is close"],
+  nope:["Talk or explain with words", "Whisper or make sounds", "Write letters in the air", "Point at the actual object"],
+  say:[["Pass!", "Next!", "Nope!", "Moving on!", "Skip it!", "Oops!", "No worries!", "Oh well!", "Forget it!", "What was that?", "Next time!", "Too hard!"], ["Correct!", "You got it!", "Bravo!", "Boom!", "Exactly!", "Genius!", "Bullseye!", "Woohoo!", "Big brain!", "Yes, yes, yes!", "You rock!", "Nailed it!"]],
+  pts:n=>n+(n===1?' point':' points'),nw:n=>n+(n===1?' word':' words'),
+  total:(n,m)=>`${n} turns in total, about ${m} minutes.`,round:(a,b)=>`Round ${a} of ${b}`,croc:(a,b)=>`Croc: player ${a} of ${b}`,guessed:n=>T.pts(n).replace(/^\d+ /,''),roundEnd:n=>`Round ${n} done!`,win:n=>`Winner: ${n}!`},
+ru:{dareH:"Испытания",dare:"Испытание",dareN:"Примерно у каждого четвёртого слова есть испытание. Справитесь — получите 2 очка.",dareR:"Иногда под словом появляется испытание, например «На одной ноге». Команда показывает слово именно так. Если крокодил угадает, вы получите 2 очка.",dares:["Одной рукой", "На одной ноге", "Сидя", "На коленях", "Только лицом", "Без смеха", "С высунутым языком", "С закрытыми глазами", "С рукой на голове", "Танцуя", "Как робот", "Как бабушка", "Как балерина", "Как пингвин", "Как обезьяна", "Спиной к крокодилу", "Показывает только один", "Держась за руки", "Все одно движение"],tag:"Крокодил не слышит. Покажи!",
+  play:"Играть",
+  cont:"Продолжить",
+  rules:"Правила",
+  back:"Назад",
+  setup:"Подготовка",
+  teams:"Команды",
+  addT:"Добавить команду",
+  words:"Слова",
+  mineP:"По одному слову в строке",local:"Хранятся только на этом телефоне.",
+  timeH:"Время на ход",
+  roundsH:"Сколько раундов",
+  tiltOn:"Включить наклон",
+  sound:"Звук",
+  short:"Коротко",
+  shortP:"Один игрок — крокодил, он держит телефон над головой и угадывает. Его команда видит слово и показывает его жестами.",
+  yesH:"Можно",
+  noH:"Нельзя",
+  howH:"Как отвечать",
+  whoH:"Кто и когда играет",
+  whoP:"Команды ходят по очереди, по одному игроку:",
+  whoP2:"Раунд заканчивается, когда угадывал каждый игрок. Если в команде меньше людей, кто-то играет ещё раз, чтобы ходов было поровну.",
+  ptsH:"Очки",
+  ptsP:"Угаданное слово: 1 очко. Пас: 0 очков. Побеждает команда, у которой больше очков после последнего раунда.",
+  gotIt:"Понятно",
+  okC:"Угадал:",
+  down:"наклони вниз, к полу.",
+  noC:"Пас:",
+  up:"наклони вверх, к потолку.",
+  ready:"Мы готовы",
+  menu:"Меню",
+  no:"Пас",
+  ok:"Угадал",
+  hNo:"Вверх: пас",
+  hOk:"Вниз: угадал",
+  pause:"Пауза",
+  fix:"Что-то не так? Нажми на слово, чтобы исправить.",
+  addP:"Добавить очки",
+  toMenu:"В меню",
+  start:"Начать игру",
+  noTime:"Без времени",
+  sec:"с",
+  mineN:"Мои слова",
+  tName:"Название команды",
+  del:"Удалить команду",
+  players:"Игроки",
+  all:"Все категории вперемешку.",
+  some:"Выбрано категорий: ",
+  mixed:"Игра сама выбирает лёгкие, средние и сложные слова.",
+  on:"Включён",
+  off:"Выключен",
+  timeN:"Сколько слов угадаете, пока не кончится время?",
+  noTimeN:"Без спешки: 8 слов за ход, одно за другим.",
+  roundN:"В каждом раунде угадывает каждый игрок.",
+  min10:"Выбери хотя бы 10 слов",
+  catO:"Выбрать категории",
+  catH:"Скрыть категории",
+  team:"Команда",
+  player:"игрок",
+  pick:"Выберите крокодила",
+  tiltY:"Наклон работает!",
+  tiltT:"Наклон телефона",
+  tiltTry:"Попробуй: наклони вниз, потом вверх. Квадрат меняет цвет.",
+  tiltAsk:"Нажми один раз, чтобы отвечать наклоном.",
+  tiltPc:"Работает на телефоне. На компьютере играй кнопками или стрелками вниз и вверх.",
+  tiltNo:"Здесь наклон недоступен. Открой игру в Safari или Chrome. Пока играй кнопками.",
+  tiltDeny:"Нет разрешения. Нажми ещё раз и выбери «Разрешить».",
+  liftH:"Подними телефон над головой горизонтально",
+  lift:"Подними телефон над головой",
+  auto:"Отсчёт начнётся сам, когда будешь держать ровно.",
+  friend:"Друг нажимает кнопки, когда ты угадываешь.",
+  go:"Старт",
+  hap:"Ам! Время вышло",
+  turnEnd:"Ход окончен!",
+  lower:"Опусти телефон и посмотри результат.",
+  resume:"Дальше",
+  endTurn:"Закончить ход",
+  missed:"Не угадал",
+  score:"Счёт",
+  nobody:"Никто ничего не угадал!",
+  tie:"Ничья: ",
+  and:" и ",
+  again:"Сыграть ещё",
+  next:"Дальше: ",
+  names:["Крокодилы", "Кайманы", "Лягушата", "Ящерицы", "Игуаны", "Черепахи"],demo:["лиса", "борщ", "пират", "баня", "ёлка", "бокс"],
+  yes:["Жесты и мимика", "Двигаться, прыгать, танцевать", "Показать на пальцах, сколько слов", "Кивать, когда ответ близко"],
+  nope:["Говорить или объяснять словами", "Шептать или издавать звуки", "Писать буквы в воздухе", "Показывать пальцем на сам предмет"],
+  say:[["Пас!", "Дальше!", "Не вышло!", "Мимо!", "Забудь!", "Упс!", "Ничего!", "Ой-ой-ой!", "Давай другое!", "Что это было?", "Не судьба!", "Проехали!"], ["Угадал!", "В точку!", "Браво!", "Бум!", "Точно!", "Гений!", "Красавчик!", "Ураааа!", "Вот это мозг!", "Да, да, да!", "Молодец!", "Как по нотам!"]],
+  pts:n=>n+' '+ruN(n,'очко','очка','очков'),nw:n=>n+' '+ruN(n,'слово','слова','слов'),
+  total:(n,m)=>`Всего ${n} ${ruN(n,'ход','хода','ходов')}, примерно ${m} ${ruN(m,'минута','минуты','минут')}.`,round:(a,b)=>`Раунд ${a} из ${b}`,croc:(a,b)=>`Крокодил: игрок ${a} из ${b}`,guessed:n=>T.pts(n).replace(/^\d+ /,''),roundEnd:n=>`Раунд ${n} окончен!`,win:n=>`Победа: ${n}!`},
+};
+const COL=['#c85a00','#c91f4a','#2b72c4','#8a4fd0','#0b7f86','#8a6400'],MAXT=6;
+const TIMES=[[60,'60 s'],[80,'80 s'],[120,'120 s'],[0,'']],PER=8;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* limba: cea aleasă, altfel cea a telefonului */
+const old=load('croc-set',null),nav=(navigator.language||'').slice(0,2);
+let lang=load('croc-lang',null);if(!TEXT[lang])lang=old||nav==='ro'||nav==='mo'?'ro':['ru','uk','be','kk'].includes(nav)?'ru':'en';
+let T=TEXT[lang],DECKS=WORDS[lang];
+const S=Object.assign({teams:T.names.slice(0,2),sizes:[2,2],cats:Object.keys(DECKS),by:{},v:0,time:80,rounds:3,sound:true,dares:true,mine:''},old||{});
+if(S.v!==4){S.v=4;S.by={};S.cats=[...Object.keys(DECKS),...(S.mine.trim()?['mine']:[])]}
+S.sizes=S.teams.map((t,i)=>Math.min(12,Math.max(2,S.sizes[i]|0)));
+let G=load('croc-game',null),used=new Set(load('croc-used',[]));
+const keep=()=>save('croc-set',S);
+
+/* ---------- ecrane ---------- */
+function show(id){for(const s of['intro','rules','home','turn','play','review','score'])$(s).hidden=s!==id;if(id!=='play')scrollTo(0,0)}
+const pts=n=>T.pts(n),nw=n=>T.nw(n);
+const mine=()=>[...new Set(S.mine.split(/[\n,;]+/).map(w=>w.trim().slice(0,60)).filter(Boolean))];
+const deck=(c,l)=>c==='mine'?(l===2?mine():[]):DECKS[c]?DECKS[c][l].split(','):[];
+const pool=()=>[...new Set(S.cats.flatMap(c=>[1,2,3].flatMap(l=>deck(c,l))))];
+function seg(id,opts,cur,fn){$(id).innerHTML=opts.map(([v,t])=>`<button id="${id}-${v}" aria-pressed="${v===cur}">${t}</button>`).join('');opts.forEach(([v])=>$(id+'-'+v).onclick=()=>{fn(v);keep();home();$(id+'-'+v).focus()})}
+function home(){
+ $('teams').innerHTML=S.teams.map((t,i)=>`<div class="team" style="border-color:${COL[i]}"><div><input id="t${i}" maxlength="18" aria-label="${T.tName} ${i+1}" value="${esc(t)}">${S.teams.length>2?`<button id="x${i}" aria-label="${T.del} ${i+1}">×</button>`:''}</div><div><span>${T.players}</span><button id="m${i}" aria-label="${T.players} −"${S.sizes[i]<3?' disabled':''}>−</button><b>${S.sizes[i]}</b><button id="p${i}" aria-label="${T.players} +"${S.sizes[i]>11?' disabled':''}>+</button></div></div>`).join('');
+ S.teams.forEach((t,i)=>{$('t'+i).oninput=e=>{S.teams[i]=e.target.value;keep()};
+  if($('x'+i))$('x'+i).onclick=()=>{S.teams.splice(i,1);S.sizes.splice(i,1);keep();home()};
+  for(const[c,d]of[['m',-1],['p',1]])$(c+i).onclick=()=>{S.sizes[i]+=d;keep();home();($(c+i).disabled?$('t'+i):$(c+i)).focus({preventScroll:true})}});
+ $('addT').hidden=S.teams.length>=MAXT;
+ $('cats').innerHTML=[...Object.entries(DECKS).map(([k,[n]])=>[k,n,[1,2,3].flatMap(l=>deck(k,l)).length]),['mine',T.mineN,mine().length]].map(([k,n,c])=>`<button id="c-${k}" aria-pressed="${S.cats.includes(k)}">${n}<small id="n-${k}">${nw(c)}</small></button>`).join('');
+ for(const k of[...Object.keys(DECKS),'mine'])$('c-'+k).onclick=()=>{S.cats=S.cats.includes(k)?S.cats.filter(c=>c!==k):[...S.cats,k];keep();home();$('c-'+k).focus()};
+ const nC=S.cats.filter(c=>DECKS[c]).length;$('mix').textContent=(nC===Object.keys(DECKS).length?T.all:T.some+S.cats.length+'.')+' '+T.mixed;
+ $('mineBox').hidden=!S.cats.includes('mine');if($('mine').value!==S.mine)$('mine').value=S.mine;
+ seg('time',TIMES.map(([v,x])=>[v,v?v+' '+T.sec:T.noTime]),S.time,v=>S.time=v);seg('rounds',[1,2,3,5].map(n=>[n,n]),S.rounds,v=>S.rounds=v);
+ seg('dar',[[true,T.on],[false,T.off]],S.dares,v=>S.dares=v);
+ seg('snd',[[true,T.on],[false,T.off]],S.sound,v=>S.sound=v);
+ $('timeNote').textContent=S.time?T.timeN:T.noTimeN;
+ const P=Math.max(...S.sizes),tot=P*S.teams.length*S.rounds,min=Math.max(5,Math.round(tot*((S.time||100)+35)/300)*5);
+ $('roundNote').textContent=T.roundN+' '+T.total(tot,min);
+ can();
+}
+function can(){const ok=pool().length>=10;$('start').disabled=!ok;$('start').textContent=ok?T.start:T.min10}
+const catT=()=>$('catB').textContent=$('catBox').hidden?T.catO:T.catH;
+$('catB').onclick=()=>{const h=$('catBox').hidden=!$('catBox').hidden;$('catB').setAttribute('aria-expanded',!h);catT()};
+$('mine').oninput=e=>{S.mine=e.target.value;keep();$('n-mine').textContent=nw(mine().length);can()};
+$('addT').onclick=()=>{S.teams.push(T.names.find(n=>!S.teams.includes(n))||T.team+' '+(S.teams.length+1));S.sizes.push(S.sizes.at(-1));keep();home()};
+$('start').onclick=()=>{beep(0);askSensor();G={teams:S.teams.map((t,i)=>({n:t.trim()||T.team+' '+(i+1),p:0,k:S.sizes[i]})),turn:0,rounds:S.rounds,time:S.time};save('croc-game',G);turn()};
+$('cont').onclick=()=>{beep(0);askSensor();G.turn>=total()?score():turn()};
+/* o rundă = fiecare jucător ghicește: A1, B1, A2, B2... */
+const lap=()=>Math.max(...G.teams.map(t=>t.k||1)),total=()=>G.teams.length*lap()*G.rounds;
+const who=()=>Math.floor(G.turn/G.teams.length)%lap()%(team().k||1)+1;
+/* ochiul din logo urmărește mouse-ul sau degetul */
+const eyes=[...document.querySelectorAll('.eye')].map(g=>[g.firstElementChild,g.lastElementChild]);
+function look(e){if($('intro').hidden)return;const m=$('logo').getScreenCTM();if(!m)return;
+ for(const[b,p]of eyes){const x=(e.clientX-m.e)/m.a-b.cx.baseVal.value,y=(e.clientY-m.f)/m.d-b.cy.baseVal.value,d=Math.hypot(x,y)||1,k=Math.min(1,d/160)*24/d;p.classList.add('on');p.style.transform=`translate(${x*k}px,${y*k}px)`}}
+let eyeT=0;
+const rest=()=>{clearTimeout(eyeT);for(const[,p]of eyes)p.style.transform='translate(0,0)';eyeT=setTimeout(()=>{for(const[,p]of eyes){p.classList.remove('on');p.style.transform=''}},180)};
+/* mouse: urmărește mereu; deget: se uită spre atingere, apoi se mișcă iar singur */
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){clearTimeout(eyeT);look(e)}});
+addEventListener('pointerdown',e=>{clearTimeout(eyeT);look(e);if(e.pointerType!=='mouse')eyeT=setTimeout(rest,1400)});
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')rest()});
+function intro(){$('cont').hidden=!G||G.turn>=total();show('intro')}
+let from='intro';
+function rules(f){from=f;show('rules')}
+$('playB').onclick=()=>{home();show('home')};$('back').onclick=intro;
+$('rulesB').onclick=()=>rules('intro');$('tRules').onclick=()=>rules('turn');
+$('rBack').onclick=$('rOk').onclick=()=>from==='turn'?turn():intro();
+const mark=(id,d,c,a)=>$(id).innerHTML=a.map(t=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join('');
+function setLang(l){
+ if(l!==lang){const o=TEXT[lang].names;S.by[lang]=S.cats;S.teams=S.teams.map(t=>o.includes(t)?TEXT[l].names[o.indexOf(t)]:t);lang=l;save('croc-lang',l);T=TEXT[l];DECKS=WORDS[l];
+  S.cats=S.by[l]||[...Object.keys(DECKS),...(S.mine.trim()?['mine']:[])];keep()}
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+ $('mine').placeholder=T.mineP;$('mine').setAttribute('aria-label',T.mineN);
+ mark('yes','M4 13l5 6L20 5','#0f6b43',T.yes);mark('nope','M5 5l14 14M19 5L5 19','#b30f38',T.nope);
+ $('howTilt').innerHTML=$('tnTilt').innerHTML;
+ $('order').innerHTML=[0,1,2,3].map(i=>`<span style="background:${COL[i%2]}">${T.names[i%2]}, ${T.player} ${(i>>1)+1}</span>`).join('');
+ $('demo').textContent=T.demo[0];bag[0]=[];bag[1]=[];catT();tiltUI();home();
+ for(const k in TEXT)$('l-'+k).setAttribute('aria-pressed',k===lang);
+ if(lang==='ru')document.fonts?.load('800 40px "Shantell Sans"','я').catch(()=>{});
+}
+for(const k in TEXT)$('l-'+k).onclick=()=>setLang(k);
+const team=()=>G.teams[G.turn%G.teams.length];
+function turn(){$('tnRound').textContent=T.round(Math.floor(G.turn/G.teams.length/lap())+1,G.rounds);$('tnName').textContent=team().n;$('tnName').style.background=COL[G.turn%G.teams.length];$('tnWho').textContent=team().k?T.croc(who(),team().k):T.pick;show('turn')}
+$('quit').onclick=$('scHome').onclick=intro;
+
+/* ---------- sunet și vibrație ---------- */
+let ac;
+function beep(f,d=.12,at=0,type='triangle'){try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!f||!S.sound)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+
+/* ---------- senzorul: cât e înclinat ecranul ----------
+   uz = +1 ecran spre tavan, 0 ecran vertical, -1 ecran spre podea.
+   ux = +1 / -1 telefon culcat pe o parte sau pe cealaltă. */
+let uz=0,ux=0,live=false,lastEv=0,perm=null,permState='',on=false,holdSince=0,holdDir=0,armed=false;
+const DOE=window.DeviceOrientationEvent,DME=window.DeviceMotionEvent;
+const touch=matchMedia('(pointer:coarse)').matches;
+const tilting=()=>live&&performance.now()-lastEv<1500;
+function onTilt(e){
+ if(e.beta==null||e.gamma==null)return;
+ const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,now=performance.now();
+ uz=uz*.4+Math.cos(b)*Math.cos(g)*.6;ux=ux*.4-Math.cos(b)*Math.sin(g)*.6;lastEv=now;
+ if(!live){live=true;tiltUI()}
+ const dir=uz<-.6?1:uz>.6?-1:0;
+ if(dir!==holdDir){holdDir=dir;holdSince=now}
+ if(!$('home').hidden){$('mini').className=dir>0?'ok':dir<0?'no':'';$('mini').textContent=dir>0?T.ok:dir<0?T.no:'Crocomi'}
+ if(Math.abs(uz)<.35)armed=true;
+ if(armed&&dir&&now-holdSince>70&&R&&R.on&&!R.busy){armed=false;answer(dir>0)}
+}
+function listen(){if(!on){on=true;addEventListener('deviceorientation',onTilt)}}
+function tiltUI(msg){
+ $('tT').textContent=live?T.tiltY:T.tiltT;
+ $('tP').textContent=live?T.tiltTry:msg||(touch?T.tiltAsk:T.tiltPc);
+ $('tB').hidden=live||!touch;
+}
+/* iPhone cere acordul direct dintr-o apăsare */
+function askSensor(){
+ if(live)return Promise.resolve(true);
+ const asks=[DOE,DME].filter(x=>typeof x?.requestPermission==='function').map(x=>x.requestPermission());
+ listen();
+ return Promise.all(asks).then(r=>r.every(x=>x==='granted'),()=>false);
+}
+$('tB').onclick=async()=>{
+ beep(0);
+ try{if(perm&&permState!=='granted'&&permState!=='unavailable'){save('croc-open',1);await perm.request(['motion']);save('croc-open',0);permState=String(await perm.state?.('motion')||'')}}catch{}
+ const ok=await askSensor();
+ setTimeout(()=>{if(!live)tiltUI(permState==='unavailable'?T.tiltNo:!ok?T.tiltDeny:T.tiltNo)},1200);
+};
+if(typeof DOE?.requestPermission!=='function')listen();
+
+/* ---------- scena: mereu pe orizontală, chiar dacă rotirea ecranului e blocată ---------- */
+let side=1;
+function fitStage(){
+ const w=innerWidth,h=innerHeight,rot=touch&&h>w,W=rot?h:w,H=rot?w:h,s=$('stage').style;
+ s.width=W+'px';s.height=H+'px';s.transform=`translate(-50%,-50%) rotate(${rot?90*side:0}deg)`;
+ fitWord();
+}
+function fitWord(){const w=$('word'),b=$('wordBox');if(!b.clientHeight)return;let lo=18,hi=170;while(hi-lo>1){const m=(lo+hi)/2;w.style.fontSize=m+'px';w.scrollWidth<=b.clientWidth&&w.offsetHeight<=b.clientHeight&&!longBreak(w,b,m)?lo=m:hi=m}w.style.fontSize=lo+'px'}
+const cx=document.createElement('canvas').getContext('2d');
+function longBreak(w,b,m){cx.font=`900 ${m}px ${getComputedStyle(w).fontFamily}`;return w.textContent.split(/[\s]/).some(x=>cx.measureText(x).width>b.clientWidth*.97)}
+addEventListener('resize',()=>{if(!$('play').hidden)fitStage()});
+document.fonts?.ready.then(()=>{if(!$('play').hidden)fitWord()});
+
+/* ---------- o tură ---------- */
+let R=null,lock=null,tick=0,timers=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+function clearAll(){timers.forEach(clearTimeout);timers=[];clearInterval(tick)}
+/* din 5 cuvinte: 2 ușoare, 2 medii, 1 greu; niciodată două grele la rând */
+const MIX=['12132','12213','21132','12312'];
+function draw(){
+ const free=w=>!used.has(w)&&w!==R.word&&!R.log.some(l=>l.w===w);
+ if(!R.plan)R.plan=MIX[Math.floor(Math.random()*MIX.length)];
+ const l=+R.plan[0];R.plan=R.plan.slice(1);
+ const find=ls=>{let c=S.cats.map(k=>[k,ls.flatMap(x=>deck(k,x)).filter(free)]).filter(x=>x[1].length);if(c.length>1)c=c.filter(x=>x[0]!==R.cat);if(!c.length)return;const[k,a]=c[Math.floor(Math.random()*c.length)];R.cat=k;return a[Math.floor(Math.random()*a.length)]};
+ let w=find([l]);
+ if(!w){deck2(l).forEach(x=>used.delete(x));w=find([l])||find([1,2,3])}
+ if(!w){R.log.length>pool().length-2||used.clear();w=pool().find(x=>x!==R.word&&!R.log.slice(-5).some(q=>q.w===x))}
+ used.add(w);save('croc-used',[...used]);return w;
+}
+const deck2=l=>S.cats.flatMap(c=>deck(c,l));
+$('ready').onclick=async()=>{
+ beep(0);askSensor();clearAll();
+ R={on:false,busy:false,log:[],plan:'',cat:'',dare:'',dareAt:1,seen:[],time:G.time,left:G.time,word:''};
+ $('flash').hidden=true;$('word').textContent='';$('dare').hidden=true;$('stage').className='';
+ $('hTeam').textContent=team().n;show('play');fitStage();hold();
+ try{await document.documentElement.requestFullscreen?.()}catch{}
+ try{lock=await navigator.wakeLock?.request('screen')}catch{}
+};
+function over(html,sleep){$('over').className=sleep?'sleep':'';$('over').innerHTML=html&&'<div class="txt">'+html+'</div>'+(sleep?'<svg class="ov" viewBox="84 100 312 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#cZzz" width="440" height="350"/></svg>':'');$('over').hidden=!html}
+function hold(){
+ const t=tilting();
+ over(`<h2>${t?T.liftH:T.lift}</h2><p>${t?T.auto:T.friend}</p><div class="row"><button class="big" id="now">${T.go}</button><button class="link" id="bk">${T.back}</button></div>`);
+ let ok=0,first=performance.now();
+ $('now').onclick=()=>count(3);$('bk').onclick=()=>{leave();turn()};
+ clearInterval(tick);
+ tick=setInterval(()=>{if(tilting()&&Math.abs(uz)<.4&&Math.abs(ux)>.6){if(++ok>7&&performance.now()-first>1200)count(3)}else ok=0},100);
+}
+function count(n){
+ clearAll();if(tilting()){side=ux>=0?1:-1;fitStage()}
+ if(!n){over('');beep(880,.35);return begin()}
+ over(`<div class="cd" role="status">${n}</div>`);beep(440);later(()=>count(n-1),800);
+}
+function begin(){
+ R.on=true;R.busy=false;armed=false;R.end=performance.now()+R.left*1000;
+ for(const[i,v]of[['bNo',0],['bOk',0],['hNo',1],['hOk',1]])$(i).hidden=v?!tilting():tilting();
+ if(!R.word)next();hud();
+ clearInterval(tick);tick=setInterval(step,200);
+}
+function step(){
+ if(!R.on)return;
+ /* dacă senzorul tace, apar butoanele */
+ if(!tilting()&&$('bOk').hidden)for(const[i,h]of[['bNo',0],['bOk',0],['hNo',1],['hOk',1]])$(i).hidden=!!h;
+ if(!R.time)return;
+ const was=Math.ceil(R.left);R.left=Math.max(0,(R.end-performance.now())/1000);const now=Math.ceil(R.left);
+ if(now!==was&&now<=5&&now>0){beep(660,.08);buzz(30)}
+ hud();if(R.left<=0)finish();
+}
+function hud(){
+ const g=sum();$('hPts').textContent=pts(g);
+ $('clock').textContent=R.time?Math.ceil(R.left):`${Math.min(R.log.length+1,PER)}/${PER}`;$('clock').className=R.time&&R.left<=10?'hot':'';
+}
+/* provocarea: una la 4 cuvinte, niciodată la primul; ultimele trei cer cel puțin 3 oameni în echipă */
+function pickDare(){
+ const at=R.log.length%4;if(!at)R.dareAt=1+Math.floor(Math.random()*3);
+ R.dare='';if(!S.dares||at!==R.dareAt)return;
+ let c=T.dares.slice(0,(team().k||3)>2?undefined:-3).filter(d=>!d.toLowerCase().includes(R.word.toLowerCase().slice(0,5)));
+ const f=c.filter(d=>!R.seen.includes(d));c=f.length?f:c;R.dare=c[Math.floor(Math.random()*c.length)];R.seen.push(R.dare);
+}
+const gain=l=>l.ok?l.d?2:1:0,sum=()=>R.log.reduce((a,l)=>a+gain(l),0);
+function next(){R.word=draw();pickDare();$('dare').hidden=!R.dare;$('dare').firstElementChild.textContent=R.dare;$('stage').className=R.dare?'has':'';const w=$('word');w.textContent=R.word;w.className='';fitWord();void w.offsetWidth;w.className='in'}
+/* mesajele se schimbă de fiecare dată; nu se repetă până nu trec toate */
+const bag=[[],[]],lastSay=[];
+function say(k){if(!bag[k].length){bag[k]=T.say[k].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(bag[k].at(-1)===lastSay[k])bag[k].reverse()}return lastSay[k]=bag[k].pop()}
+function answer(ok){
+ if(!R||!R.on||R.busy)return;
+ R.busy=true;R.log.push({w:R.word,ok,d:R.dare});R.word='';
+ const f=$('flash');f.textContent=say(ok?1:0)+(ok&&R.dare?' +2':'');f.className=ok?'ok':'no';f.hidden=false;
+ ok?(beep(660,.12),beep(990,.2,.1),buzz(80)):(beep(260,.2,0,'square'),buzz([40,40,40]));
+ hud();
+ const last=!R.time&&R.log.length>=PER;
+ later(()=>{if(!R.on)return;f.hidden=true;R.busy=false;last?finish():next()},650);
+}
+function finish(){
+ R.on=false;clearAll();$('flash').hidden=true;beep(180,.5,.2,'sawtooth');buzz([200,80,200]);
+ if(R.word)R.log.push({w:R.word,ok:false,d:R.dare});
+ later(()=>{over(`<h2>${R.time?T.hap:T.turnEnd}</h2><p>${T.lower}</p>`)},0);
+ later(()=>{leave();review()},1900);
+}
+function leave(){if(R)R.on=false;clearAll();over('');try{lock?.release()}catch{}lock=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('bOk').onclick=()=>answer(true);$('bNo').onclick=()=>answer(false);
+function pauseIt(){
+ if(!R||!R.on)return;R.on=false;clearAll();
+ if(R.busy){R.busy=false;$('flash').hidden=true;if(!R.time&&R.log.length>=PER)return finish()}
+ over(`<h2>${T.pause}</h2><div class="row"><button class="big" id="go2">${T.resume}</button><button class="link" id="stop2">${T.endTurn}</button></div>`,true);
+ $('go2').onclick=()=>count(3);$('stop2').onclick=()=>{if(R.word)R.log.push({w:R.word,ok:false,d:R.dare});leave();review()};
+}
+$('pause').onclick=pauseIt;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseIt()});
+addEventListener('keydown',e=>{if($('play').hidden||!R?.on)return;const k={ArrowDown:1,ArrowUp:0}[e.key];if(k!==undefined){e.preventDefault();if(!e.repeat)answer(!!k)}else if(e.key==='Escape')pauseIt()});
+
+/* ---------- rezultat și scor ---------- */
+function review(){
+ const g=sum();$('rvName').textContent=team().n;$('rvPts').textContent=g;$('rvCroc').setAttribute('href',g?'#cJoy':'#cSad');$('rvT').textContent=T.guessed(g);
+ $('rvList').innerHTML=R.log.map((l,i)=>`<li><button id="l${i}" aria-pressed="${l.ok}"><b>${esc(l.w)}${l.d?`<em>${T.dare}: ${l.d}</em>`:''}</b><span>${l.ok?l.d?T.ok+' +2':T.ok:T.missed}</span></button></li>`).join('');
+ R.log.forEach((l,i)=>$('l'+i).onclick=()=>{l.ok=!l.ok;const y=scrollY;review();scrollTo(0,y);$('l'+i).focus({preventScroll:true})});
+ show('review');
+}
+$('rvOk').onclick=()=>{if(!R)return;team().p+=sum();R=null;G.turn++;save('croc-game',G);score()};
+function score(){
+ const end=G.turn>=total(),lapT=G.teams.length*lap(),max=Math.max(...G.teams.map(t=>t.p)),top=G.teams.filter(t=>t.p===max);
+ $('scT').textContent=!end?(G.turn%lapT?T.score:T.roundEnd(G.turn/lapT)):!max?T.nobody:top.length>1?T.tie+top.map(t=>t.n).join(T.and):T.win(top[0].n);
+ $('scB').innerHTML=G.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.p-a.p).map(t=>`<div><p><span>${esc(t.n)}</span><span>${pts(t.p)}</span></p><u><i style="background:${COL[t.i]};width:${max?t.p/max*100:0}%"></i></u></div>`).join('');
+ $('scCroc').setAttribute('href',end?(max?'#cCup':'#cSad'):'#cJoy');
+ $('conf').innerHTML=end&&max?Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#c91f4a','#1d9b5e','#fffdf3','#2b72c4','#ff8a2b'][i%5]};animation-delay:${-(i*.53)%3.4}s"></i>`).join(''):'';
+ $('scOk').textContent=end?T.again:T.next+team().n+(team().k?', '+T.player+' '+who():'');
+ $('scOk').onclick=()=>{if(end){G.turn=0;G.teams.forEach(t=>t.p=0);save('croc-game',G)}turn()};
+ if(end){[523,659,784,1047].forEach((f,i)=>beep(f,.25,i*.13))}
+ show('score');
+}
+if(touch)document.querySelector('.set').prepend($('tiltBox'));
+setLang(lang);
+if(load('croc-open',0)){save('croc-open',0);show('home')}else intro();
+/* cuvintele de pe telefonul crocodilului */
+let dm=0;setInterval(()=>{if(!$('intro').hidden)$('demo').textContent=T.demo[++dm%6]},2200);
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
