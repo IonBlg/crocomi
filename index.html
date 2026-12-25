@@ -18,14 +18,15 @@
 @font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(grandstander-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Grandstander;font-weight:900;font-display:swap;src:url(grandstander-latin-ext-900.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
 @font-face{font-family:Grandstander;font-weight:900;font-display:swap;src:url(grandstander-latin-900.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:'Shantell Sans';font-weight:600;font-display:swap;src:url(shantell-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Shantell Sans';font-weight:800;font-display:swap;src:url(shantell-cyrillic-800.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(nunito-cyrillic-600.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(nunito-cyrillic-800.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(nunito-cyrillic-900.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 /* Lumea jocului: balta (verde), gura crocodilului (zmeuriu), dinții (alb), soarele (galben) */
 :root{color-scheme:light;--joc:#17874f;--balta:#1d9b5e;--adanc:#0f6b43;--ink:#0b3325;--gura:#c91f4a;--gat:#8e0f33;--dinte:#fffdf3;--soare:#ffd338;--piele:#5cc850}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#0a4a47;color:var(--ink);font:600 17px/1.45 Grandstander,"Shantell Sans","Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0a4a47;color:var(--ink);font:600 17px/1.45 Grandstander,Nunito,"Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.05}h2{font-size:26px}
 button,input,textarea{font:inherit;color:inherit}
 button{border:0;cursor:pointer;min-height:48px;border-radius:16px;padding:8px 18px;touch-action:manipulation}
@@ -133,7 +134,7 @@ textarea{width:100%;min-height:96px;margin-top:10px;border:3px solid #cfe6c0;bor
    <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
    <g transform="rotate(-3 220 90)"><rect x="92" y="41" width="256" height="124" rx="24" fill="#061f16"/><rect x="92" y="33" width="256" height="124" rx="24" fill="#14493a"/><path d="M98 52q4-14 18-14h208q14 0 18 14" fill="none" stroke="#3f7d69" stroke-width="3" stroke-linecap="round"/>
     <rect x="102" y="43" width="236" height="104" rx="14" fill="#17874f"/>
-    <text id="demo" x="220" y="109" text-anchor="middle" font-family="Grandstander,Shantell Sans,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">pinguin</text>
+    <text id="demo" x="220" y="109" text-anchor="middle" font-family="Grandstander,Nunito,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">pinguin</text>
     <path clip-path="url(#scrn)" d="M270 40h34l-46 110h-34z" fill="#fff" opacity=".13"/></g>
    <rect x="80" y="70" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="80" y="70" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="77" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="78" y="90" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="78" y="90" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="111" cy="97" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="82" y="110" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="82" y="110" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="117" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="322" y="62" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="322" y="62" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="331" cy="69" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="318" y="82" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="318" y="82" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="327" cy="89" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="324" y="102" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="324" y="102" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="333" cy="109" rx="5.500" ry="4.500" fill="#fffdf3"/>
    <path d="M-900 331q20-13 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V349H-900z" fill="#23a08a"/>
@@ -305,7 +306,7 @@ textarea{width:100%;min-height:96px;margin-top:10px;border:3px solid #cfe6c0;bor
    <ellipse cx="102" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/><ellipse cx="338" cy="270" rx="15" ry="10" fill="#ff7f8f" opacity=".75"/>
    <g transform="rotate(-3 220 90)"><rect x="92" y="41" width="256" height="124" rx="24" fill="#061f16"/><rect x="92" y="33" width="256" height="124" rx="24" fill="#14493a"/><path d="M98 52q4-14 18-14h208q14 0 18 14" fill="none" stroke="#3f7d69" stroke-width="3" stroke-linecap="round"/>
     <rect x="102" y="43" width="236" height="104" rx="14" fill="#17874f"/>
-    <text x="220" y="109" text-anchor="middle" font-family="Grandstander,Shantell Sans,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">? ? ?</text>
+    <text x="220" y="109" text-anchor="middle" font-family="Grandstander,Nunito,Trebuchet MS,sans-serif" font-weight="900" font-size="44" fill="#fff">? ? ?</text>
     <path clip-path="url(#scrn)" d="M270 40h34l-46 110h-34z" fill="#fff" opacity=".13"/></g>
    <rect x="80" y="70" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="80" y="70" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="77" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="78" y="90" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="78" y="90" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="111" cy="97" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="82" y="110" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="82" y="110" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="109" cy="117" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="322" y="62" width="38" height="18" rx="9" fill="#3b9c43"/><rect x="322" y="62" width="38" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="331" cy="69" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="318" y="82" width="42" height="18" rx="9" fill="#3b9c43"/><rect x="318" y="82" width="42" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="327" cy="89" rx="5.500" ry="4.500" fill="#fffdf3"/><rect x="324" y="102" width="36" height="18" rx="9" fill="#3b9c43"/><rect x="324" y="102" width="36" height="14" rx="7" fill="#7ddb5d"/><ellipse cx="333" cy="109" rx="5.500" ry="4.500" fill="#fffdf3"/>
    </symbol><symbol id="cUp" viewBox="0 0 440 350" overflow="visible"><path d="M84 350C74 262 92 214 128 200c2-40 74-46 84-4h16c10-42 82-36 84 4 36 14 54 62 44 150z" fill="url(#sk)"/>
@@ -849,7 +850,7 @@ function setLang(l){
  $('order').innerHTML=[0,1,2,3].map(i=>`<span style="background:${COL[i%2]}">${T.names[i%2]}, ${T.player} ${(i>>1)+1}</span>`).join('');
  $('demo').textContent=T.demo[0];bag[0]=[];bag[1]=[];catT();tiltUI();home();
  for(const k in TEXT)$('l-'+k).setAttribute('aria-pressed',k===lang);
- if(lang==='ru')document.fonts?.load('800 40px "Shantell Sans"','я').catch(()=>{});
+ if(lang==='ru')document.fonts?.load('900 40px Nunito','я').catch(()=>{});
 }
 for(const k in TEXT)$('l-'+k).onclick=()=>setLang(k);
 const team=()=>G.teams[G.turn%G.teams.length];
@@ -864,7 +865,9 @@ const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 /* ---------- senzorul: cât e înclinat ecranul ----------
    uz = +1 ecran spre tavan, 0 ecran vertical, -1 ecran spre podea.
    ux = +1 / -1 telefon culcat pe o parte sau pe cealaltă. */
-let uz=0,ux=0,live=false,lastEv=0,perm=null,permState='',on=false,holdSince=0,holdDir=0,armed=false;
+let uz=0,ux=0,live=false,lastEv=0,perm=null,permState='',on=false,holdSince=0,holdDir=0,armed=false,deg=0,base=0;
+/* sensibilitatea: la câte grade răspunde și la câte grade e iar „drept” */
+const TILT=26,FLAT=13;
 const DOE=window.DeviceOrientationEvent,DME=window.DeviceMotionEvent;
 const touch=matchMedia('(pointer:coarse)').matches;
 const tilting=()=>live&&performance.now()-lastEv<1500;
@@ -873,11 +876,12 @@ function onTilt(e){
  const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,now=performance.now();
  uz=uz*.4+Math.cos(b)*Math.cos(g)*.6;ux=ux*.4-Math.cos(b)*Math.sin(g)*.6;lastEv=now;
  if(!live){live=true;tiltUI()}
- const dir=uz<-.6?1:uz>.6?-1:0;
+ deg=Math.asin(Math.max(-1,Math.min(1,uz)))*180/Math.PI;
+ const a=deg-(R&&R.on?base:0),dir=a<-TILT?1:a>TILT?-1:0;
  if(dir!==holdDir){holdDir=dir;holdSince=now}
  if(!$('home').hidden){$('mini').className=dir>0?'ok':dir<0?'no':'';$('mini').textContent=dir>0?T.ok:dir<0?T.no:'Crocomi'}
- if(Math.abs(uz)<.35)armed=true;
- if(armed&&dir&&now-holdSince>70&&R&&R.on&&!R.busy){armed=false;answer(dir>0)}
+ if(Math.abs(a)<FLAT)armed=true;
+ if(armed&&dir&&now-holdSince>90&&R&&R.on&&!R.busy){armed=false;answer(dir>0)}
 }
 function listen(){if(!on){on=true;addEventListener('deviceorientation',onTilt)}}
 function tiltUI(msg){
@@ -953,6 +957,8 @@ function count(n){
  over(`<div class="cd" role="status">${n}</div>`);beep(440);later(()=>count(n-1),800);
 }
 function begin(){
+ /* poziția în care ții telefonul la start devine „drept” */
+ base=tilting()?Math.max(-15,Math.min(15,deg)):0;holdDir=0;
  R.on=true;R.busy=false;armed=false;R.end=performance.now()+R.left*1000;
  for(const[i,v]of[['bNo',0],['bOk',0],['hNo',1],['hOk',1]])$(i).hidden=v?!tilting():tilting();
  if(!R.word)next();hud();
